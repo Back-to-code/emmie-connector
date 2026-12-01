@@ -428,7 +428,7 @@ function wp2emmie_process_form(): array
 
     if ($recaptcha_secret !== '') {
         if ($recaptcha_response === '') {
-            $errors['recaptcha'] = __('Please confirm that you are not a robot.', 'emmie-connector');
+            $errors['recaptcha'] = __('The spam check did not run. Please reload the page and try again.', 'emmie-connector');
         } else {
             $verify = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', [
                 'body' => [

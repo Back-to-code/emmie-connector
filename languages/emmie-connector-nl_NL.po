@@ -118,8 +118,8 @@ msgstr "De koppelcode kon niet worden gecontroleerd. Controleer of het API-adres
 #. translators: %d: the HTTP status code Emmie answered with
 #: admin-settings.php:234
 #, php-format
-msgid "Emmie does not accept this connection code (code %d). Check the connection code."
-msgstr "Emmie accepteert deze koppelcode niet (code %d). Controleer de koppelcode."
+msgid "Emmie did not accept the check (code %d). Check the connection code, and that the intake form is switched on in Emmie."
+msgstr "Emmie accepteerde de controle niet (code %d). Controleer de koppelcode, en of het aanmeldformulier in Emmie aanstaat."
 
 #: admin-settings.php:242
 msgid "The connection with Emmie works."
@@ -325,8 +325,8 @@ msgid "How the visitor found us:"
 msgstr "Hoe de bezoeker ons vond:"
 
 #: form-handler.php:429
-msgid "Please confirm that you are not a robot."
-msgstr "Bevestig dat u geen robot bent."
+msgid "The spam check did not run. Please reload the page and try again."
+msgstr "De spamcontrole is niet uitgevoerd. Laad de pagina opnieuw en probeer het nog eens."
 
 #: form-handler.php:442
 msgid "We could not confirm that you are not a robot. Please try again."

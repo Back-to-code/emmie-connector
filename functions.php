@@ -24,7 +24,7 @@ function wp2emmie_log(string $message): void
 }
 
 /**
- * The organisation's own Emmie, from the plugin's API URL. Emmie's Instroom page offers that URL with /api, while the
+ * The organisation's own Emmie, from the plugin's API address. Emmie's Instroom page offers that URL with /api, while the
  * plugin appends /api itself, so either form is read.
  */
 function wp2emmie_emmie_origin(): string

@@ -109,7 +109,7 @@ msgstr ""
 #. translators: %d: the HTTP status code Emmie answered with
 #: admin-settings.php:234
 #, php-format
-msgid "Emmie does not accept this connection code (code %d). Check the connection code."
+msgid "Emmie did not accept the check (code %d). Check the connection code, and that the intake form is switched on in Emmie."
 msgstr ""
 
 #: admin-settings.php:242
@@ -303,7 +303,7 @@ msgid "How the visitor found us:"
 msgstr ""
 
 #: form-handler.php:429
-msgid "Please confirm that you are not a robot."
+msgid "The spam check did not run. Please reload the page and try again."
 msgstr ""
 
 #: form-handler.php:442

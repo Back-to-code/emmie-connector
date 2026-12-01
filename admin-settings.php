@@ -231,7 +231,7 @@ function wp2emmie_validate_token_on_save(): void
             'type' => 'error',
             'message' => \sprintf(
                 // translators: %d: the HTTP status code Emmie answered with
-                __('Emmie does not accept this connection code (code %d). Check the connection code.', 'emmie-connector'),
+                __('Emmie did not accept the check (code %d). Check the connection code, and that the intake form is switched on in Emmie.', 'emmie-connector'),
                 (int) $code,
             ),
         ], 10);
