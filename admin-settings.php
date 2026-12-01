@@ -37,14 +37,14 @@ function wp2emmie_settings_init(): void
 
     add_settings_section(
         'wp2emmie_section_main',
-        __('Emmie API Settings', 'emmie-connector'),
+        __('Connection with Emmie', 'emmie-connector'),
         null,
         'wp2emmie_settings',
     );
 
     add_settings_field(
         'wp2emmie_api_url',
-        __('API URL', 'emmie-connector'),
+        __('API address', 'emmie-connector'),
         'wp2emmie_api_url_render',
         'wp2emmie_settings',
         'wp2emmie_section_main',
@@ -52,7 +52,7 @@ function wp2emmie_settings_init(): void
 
     add_settings_field(
         'wp2emmie_api_token',
-        __('API Token', 'emmie-connector'),
+        __('Connection code', 'emmie-connector'),
         'wp2emmie_api_token_render',
         'wp2emmie_settings',
         'wp2emmie_section_main',
@@ -60,7 +60,7 @@ function wp2emmie_settings_init(): void
 
     add_settings_field(
         'wp2emmie_recaptcha_site_key',
-        __('reCAPTCHA v3 Site Key', 'emmie-connector'),
+        __('reCAPTCHA v3 site key', 'emmie-connector'),
         'wp2emmie_recaptcha_site_key_render',
         'wp2emmie_settings',
         'wp2emmie_section_main',
@@ -68,7 +68,7 @@ function wp2emmie_settings_init(): void
 
     add_settings_field(
         'wp2emmie_recaptcha_secret_key',
-        __('reCAPTCHA v3 Secret Key', 'emmie-connector'),
+        __('reCAPTCHA v3 secret key', 'emmie-connector'),
         'wp2emmie_recaptcha_secret_key_render',
         'wp2emmie_settings',
         'wp2emmie_section_main',
@@ -86,7 +86,7 @@ function wp2emmie_settings_init(): void
 function wp2emmie_booking_base_style_render(): void
 {
     echo "<label><input type='checkbox' name='wp2emmie_booking_base_style' value='1' " . checked((bool) get_option('wp2emmie_booking_base_style'), true, false) . '> ' . esc_html__('Neutral base style from Emmie', 'emmie-connector') . '</label>';
-    echo '<p class="description">' . esc_html__('Without it, your theme styles the booking form of [emmie_kennismaking] entirely. A shortcode can choose per page with opmaak="basis" or opmaak="geen".', 'emmie-connector') . '</p>';
+    echo '<p class="description">' . esc_html__('Without it, your theme styles the booking form of [emmie_kennismaking] entirely. You can override this per page in the shortcode with opmaak="basis" or opmaak="geen".', 'emmie-connector') . '</p>';
 }
 
 function wp2emmie_api_url_render(): void
@@ -127,10 +127,10 @@ function wp2emmie_options_page(): void
 
     ?>
     <div class="wrap">
-        <h1><?php echo esc_html($is_setup_mode ? __('Configure Emmie API Connection', 'emmie-connector') : 'Emmie Connector'); ?></h1>
+        <h1><?php echo esc_html($is_setup_mode ? __('Connect to Emmie', 'emmie-connector') : 'Emmie Connector'); ?></h1>
         <?php if ($is_setup_mode) { ?>
-            <p> <?php esc_html_e('Welcome! Please enter your Emmie API credentials to begin using the plugin.', 'emmie-connector'); ?></p>
-            <p> <?php esc_html_e('You can find your API credentials in your Emmie app under Settings > Inflow.', 'emmie-connector'); ?></p>
+            <p> <?php esc_html_e('Welcome! Enter the API address and connection code from your Emmie to start using the plugin.', 'emmie-connector'); ?></p>
+            <p> <?php esc_html_e('You find both in your Emmie under Settings > Inflow.', 'emmie-connector'); ?></p>
         <?php } ?>
         <?php if (get_privacy_policy_url() === '') { ?>
             <div class="notice notice-warning inline"><p><?php echo wp_kses(
@@ -146,7 +146,7 @@ function wp2emmie_options_page(): void
             <?php
                 settings_fields('wp2emmie_settings');
     do_settings_sections('wp2emmie_settings');
-    submit_button($is_setup_mode ? __('Save & Activate', 'emmie-connector') : __('Save Changes', 'emmie-connector'));
+    submit_button($is_setup_mode ? __('Save and activate', 'emmie-connector') : __('Save changes', 'emmie-connector'));
     ?>
         </form>
     </div>
@@ -185,7 +185,7 @@ function wp2emmie_validate_token_on_save(): void
         update_option('wp2emmie_token_is_valid', false);
         set_transient('wp2emmie_token_status', [
             'type' => 'error',
-            'message' => __('API URL and Token are required', 'emmie-connector'),
+            'message' => __('API address and connection code are required', 'emmie-connector'),
         ], 10);
 
         return;
@@ -208,7 +208,7 @@ function wp2emmie_validate_token_on_save(): void
             'type' => 'error',
             'message' => \sprintf(
                 // translators: %s: the reason WordPress gives for the failed connection
-                __('Could not connect to the Emmie API: %s', 'emmie-connector'),
+                __('Could not connect to Emmie: %s', 'emmie-connector'),
                 esc_html($response->get_error_message()),
             ),
         ], 10);
@@ -223,7 +223,7 @@ function wp2emmie_validate_token_on_save(): void
         update_option('wp2emmie_token_is_valid', false);
         set_transient('wp2emmie_token_status', [
             'type' => 'error',
-            'message' => __('API token validation failed. Please check whether your API URL is correct.', 'emmie-connector'),
+            'message' => __('The connection code could not be checked. Check that the API address is correct.', 'emmie-connector'),
         ], 10);
     } elseif ($code !== 200) {
         update_option('wp2emmie_token_is_valid', false);
@@ -231,7 +231,7 @@ function wp2emmie_validate_token_on_save(): void
             'type' => 'error',
             'message' => \sprintf(
                 // translators: %d: the HTTP status code Emmie answered with
-                __('API token validation failed (HTTP %d). Please check your token.', 'emmie-connector'),
+                __('Emmie does not accept this connection code (code %d). Check the connection code.', 'emmie-connector'),
                 (int) $code,
             ),
         ], 10);
@@ -239,7 +239,7 @@ function wp2emmie_validate_token_on_save(): void
         update_option('wp2emmie_token_is_valid', true);
         set_transient('wp2emmie_token_status', [
             'type' => 'success',
-            'message' => __('API token validated successfully.', 'emmie-connector'),
+            'message' => __('The connection with Emmie works.', 'emmie-connector'),
         ], 10);
 
         $page_slug = 'kennismaken';
@@ -300,7 +300,7 @@ function wp2emmie_page_created_message(string $page_url): string
 {
     return \sprintf(
         // translators: %s: a link to the page with the intake form
-        __('API token validated successfully. The kennismaken page has been created: %s', 'emmie-connector'),
+        __('The connection with Emmie works. The page with the intake form has been created: %s', 'emmie-connector'),
         '<a href="' . esc_url($page_url) . '" target="_blank">' . esc_html($page_url) . '</a>',
     );
 }

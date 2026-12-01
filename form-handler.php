@@ -105,7 +105,7 @@ function wp2emmie_render_form(): string
 
         <!-- Required fields -->
         <p>
-            <label for="client_first_name" class="required"><?php esc_html_e('First Name', 'emmie-connector'); ?></label><br>
+            <label for="client_first_name" class="required"><?php esc_html_e('First name', 'emmie-connector'); ?></label><br>
             <input type="text" name="client_first_name" class="<?php echo esc_attr($error_class('client_first_name')); ?>" value="<?php echo esc_attr($value('client_first_name')); ?>" required>
             <?php if (isset($errors['client_first_name'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['client_first_name']); ?></span>
@@ -114,7 +114,7 @@ function wp2emmie_render_form(): string
         <br>
 
         <p>
-            <label for="client_last_name" class="required"><?php esc_html_e('Last Name', 'emmie-connector'); ?></label><br>
+            <label for="client_last_name" class="required"><?php esc_html_e('Last name', 'emmie-connector'); ?></label><br>
             <input type="text" name="client_last_name" class="<?php echo esc_attr($error_class('client_last_name')); ?>" value="<?php echo esc_attr($value('client_last_name')); ?>" required>
             <?php if (isset($errors['client_last_name'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['client_last_name']); ?></span>
@@ -123,7 +123,7 @@ function wp2emmie_render_form(): string
         <br>
 
         <p>
-            <label for="client_email" class="required"><?php esc_html_e('Email Address', 'emmie-connector'); ?></label><br>
+            <label for="client_email" class="required"><?php esc_html_e('Email address', 'emmie-connector'); ?></label><br>
             <input type="email" name="client_email" class="<?php echo esc_attr($error_class('client_email')); ?>" value="<?php echo esc_attr($value('client_email')); ?>" required>
             <?php if (isset($errors['client_email'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['client_email']); ?></span>
@@ -132,7 +132,7 @@ function wp2emmie_render_form(): string
         <br>
 
         <p>
-            <label for="client_phone_number" class="required"><?php esc_html_e('Telephone Number', 'emmie-connector'); ?></label><br>
+            <label for="client_phone_number" class="required"><?php esc_html_e('Phone number', 'emmie-connector'); ?></label><br>
             <input type="text" name="client_phone_number" class="<?php echo esc_attr($error_class('client_phone_number')); ?>" value="<?php echo esc_attr($value('client_phone_number')); ?>">
             <?php if (isset($errors['client_phone_number'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['client_phone_number']); ?></span>
@@ -147,7 +147,7 @@ function wp2emmie_render_form(): string
                 <input type="text" name="client_street" value="<?php echo esc_attr($value('client_street')); ?>">
             </p>
             <p>
-                <label for="client_number"><?php esc_html_e('House Number', 'emmie-connector'); ?></label><br>
+                <label for="client_number"><?php esc_html_e('House number', 'emmie-connector'); ?></label><br>
                 <input type="number" name="client_number" value="<?php echo esc_attr($value('client_number')); ?>">
             </p>
             <p>
@@ -155,7 +155,7 @@ function wp2emmie_render_form(): string
                 <input type="text" name="client_number_addition" value="<?php echo esc_attr($value('client_number_addition')); ?>">
             </p>
             <p>
-                <label for="client_zipcode"><?php esc_html_e('Zipcode', 'emmie-connector'); ?></label><br>
+                <label for="client_zipcode"><?php esc_html_e('Postal code', 'emmie-connector'); ?></label><br>
                 <input type="text" name="client_zipcode" value="<?php echo esc_attr($value('client_zipcode')); ?>">
             </p>
             <p>
@@ -186,7 +186,7 @@ function wp2emmie_render_form(): string
         <!-- Income situation dropdown -->
         <?php if (!empty($options['income_situations'])) { ?>
         <p>
-            <label for="client_income_situation"><?php esc_html_e('Income Situation', 'emmie-connector'); ?></label><br>
+            <label for="client_income_situation"><?php esc_html_e('Income situation', 'emmie-connector'); ?></label><br>
             <select name="client_income_situation">
                 <option value=""><?php esc_html_e('Select income situation', 'emmie-connector'); ?></option>
                 <?php foreach ($options['income_situations'] as $situation) { ?>
@@ -202,7 +202,7 @@ function wp2emmie_render_form(): string
         <!-- Contact preference dropdown -->
         <?php if (!empty($options['contact_preferences'])) { ?>
         <p>
-            <label for="client_contact_preference_id"><?php esc_html_e('Contact Preference', 'emmie-connector'); ?></label><br>
+            <label for="client_contact_preference_id"><?php esc_html_e('Contact preference', 'emmie-connector'); ?></label><br>
             <select name="client_contact_preference_id">
                 <option value=""><?php esc_html_e('Select contact preference', 'emmie-connector'); ?></option>
                 <?php foreach ($options['contact_preferences'] as $preference) { ?>
@@ -220,16 +220,16 @@ function wp2emmie_render_form(): string
             <p>
                 <label>
                     <input type="checkbox" id="wp2emmie-has-contact" name="has_contact_person" <?php checked($value('has_contact_person'), '1'); ?>>
-                    <?php esc_html_e('Add a support worker or contact person', 'emmie-connector'); ?>
+                    <?php esc_html_e('Add a parent, carer or referrer', 'emmie-connector'); ?>
                 </label>
             </p>
             <div class="wp2emmie-contact-fields" id="wp2emmie-contact-fields">
                 <p>
-                    <label for="contact_first_name"><?php esc_html_e('Contact First Name', 'emmie-connector'); ?></label><br>
+                    <label for="contact_first_name"><?php esc_html_e('Contact first name', 'emmie-connector'); ?></label><br>
                     <input type="text" name="contact_first_name" value="<?php echo esc_attr($value('contact_first_name')); ?>">
                 </p>
                 <p>
-                    <label for="contact_last_name"><?php esc_html_e('Contact Last Name', 'emmie-connector'); ?></label><br>
+                    <label for="contact_last_name"><?php esc_html_e('Contact last name', 'emmie-connector'); ?></label><br>
                     <input type="text" name="contact_last_name" value="<?php echo esc_attr($value('contact_last_name')); ?>">
                 </p>
                 <p>
@@ -237,11 +237,11 @@ function wp2emmie_render_form(): string
                     <input type="text" name="contact_organisation" value="<?php echo esc_attr($value('contact_organisation')); ?>">
                 </p>
                 <p>
-                    <label for="contact_email"><?php esc_html_e('Contact Email', 'emmie-connector'); ?></label><br>
+                    <label for="contact_email"><?php esc_html_e('Contact email', 'emmie-connector'); ?></label><br>
                     <input type="email" name="contact_email" value="<?php echo esc_attr($value('contact_email')); ?>">
                 </p>
                 <p>
-                    <label for="contact_phone_number"><?php esc_html_e('Contact Phone Number', 'emmie-connector'); ?></label><br>
+                    <label for="contact_phone_number"><?php esc_html_e('Contact phone number', 'emmie-connector'); ?></label><br>
                     <input type="text" name="contact_phone_number" value="<?php echo esc_attr($value('contact_phone_number')); ?>">
                 </p>
                 <p>
@@ -293,7 +293,7 @@ function wp2emmie_render_form(): string
         <br>
 
         <p>
-            <label for="privacy_checkbox" class="required"><?php esc_html_e('Personal Data', 'emmie-connector'); ?></label><br>
+            <label for="privacy_checkbox" class="required"><?php esc_html_e('Personal data', 'emmie-connector'); ?></label><br>
             <input type="checkbox" name="privacy_checkbox" id="privacy_checkbox" <?php checked($value('privacy_checkbox'), '1'); ?>> <br>
             <?php if (isset($errors['privacy_checkbox'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['privacy_checkbox']); ?></span>
@@ -393,13 +393,13 @@ function wp2emmie_process_form(): array
 
     $errors = [];
     if ($values['privacy_checkbox'] === '') {
-        $errors['privacy_checkbox'] = __('You must agree to share the submitted personal data', 'emmie-connector');
+        $errors['privacy_checkbox'] = __('You must agree to the processing of your personal data', 'emmie-connector');
     }
     if ($values['client_first_name'] === '') {
-        $errors['client_first_name'] = __('First Name is required', 'emmie-connector');
+        $errors['client_first_name'] = __('First name is required', 'emmie-connector');
     }
     if ($values['client_last_name'] === '') {
-        $errors['client_last_name'] = __('Last Name is required', 'emmie-connector');
+        $errors['client_last_name'] = __('Last name is required', 'emmie-connector');
     }
     // The form refills with what the visitor typed; Emmie gets the address only in its sanitised form.
     $email = sanitize_email($values['client_email']);
@@ -420,7 +420,7 @@ function wp2emmie_process_form(): array
         $referral_source = $values['client_referral_source_other'];
     }
     if ($referral_source !== '') {
-        $comment = __('How did you find us:', 'emmie-connector') . ' ' . $referral_source . "\n\n" . $comment;
+        $comment = __('How the visitor found us:', 'emmie-connector') . ' ' . $referral_source . "\n\n" . $comment;
     }
 
     $recaptcha_secret = (string) get_option('wp2emmie_recaptcha_secret_key');
@@ -428,7 +428,7 @@ function wp2emmie_process_form(): array
 
     if ($recaptcha_secret !== '') {
         if ($recaptcha_response === '') {
-            $errors['recaptcha'] = __('Please complete the reCAPTCHA verification.', 'emmie-connector');
+            $errors['recaptcha'] = __('Please confirm that you are not a robot.', 'emmie-connector');
         } else {
             $verify = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', [
                 'body' => [
@@ -441,7 +441,7 @@ function wp2emmie_process_form(): array
             $body = json_decode(wp_remote_retrieve_body($verify), true);
 
             if (empty($body['success'])) {
-                $errors['recaptcha'] = __('reCAPTCHA verification failed. Please try again.', 'emmie-connector');
+                $errors['recaptcha'] = __('We could not confirm that you are not a robot. Please try again.', 'emmie-connector');
             }
         }
     }
@@ -464,7 +464,7 @@ function wp2emmie_process_form(): array
             'success' => false,
             'errors' => [],
             'values' => $values,
-            'message' => __('API not configured. Please contact support.', 'emmie-connector'),
+            'message' => __('The form is not set up yet. Please contact the organisation.', 'emmie-connector'),
             'details' => [],
         ];
     }
