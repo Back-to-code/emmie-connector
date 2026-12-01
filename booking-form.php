@@ -19,7 +19,7 @@ function wp2emmie_render_booking_form(array|string $atts = []): string
 
     if ($origin === '' || !get_option('wp2emmie_token_is_valid')) {
         return current_user_can('manage_options')
-            ? '<p class="wp2emmie-notice">' . esc_html__('The booking form is not shown: enter a valid Emmie API URL and token in the plugin settings. Visitors see nothing here.', 'emmie-connector') . '</p>'
+            ? '<p class="wp2emmie-notice">' . esc_html__('The booking form is not shown: enter the API address and connection code from Emmie in the plugin settings. Visitors see nothing here.', 'emmie-connector') . '</p>'
             : '';
     }
 

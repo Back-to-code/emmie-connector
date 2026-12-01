@@ -4,7 +4,7 @@ Tags: intake form, booking, care, healthcare, emmie
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.3
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,9 +31,9 @@ You need an organisation on Emmie to use this plugin.
 == Installation ==
 
 1. Install and activate the plugin. The settings page opens on its own.
-2. In Emmie, go to Instellingen › Instroom. Switch on the intake form (Kennismakingsformulier), copy the API address and make an API token.
-3. Paste both on the settings page of the plugin (Settings › Emmie Connector) and save. The plugin checks the token with Emmie.
-4. Once the token checks out, the plugin creates a page with the intake form at `/kennismaken`, or at `/kennismaken-` plus three characters when that address is taken.
+2. In Emmie, go to Instellingen › Instroom. Switch on the intake form (Kennismakingsformulier), copy the API address (API-adres) and make a connection code (Nieuwe koppelcode maken).
+3. Paste both on the settings page of the plugin (Settings › Emmie Connector) and save. The plugin checks the connection code with Emmie.
+4. Once the connection code checks out, the plugin creates a page with the intake form at `/kennismaken`, or at `/kennismaken-` plus three characters when that address is taken.
 
 To use reCAPTCHA, create reCAPTCHA v3 keys in the Google reCAPTCHA admin console and enter both on the settings page.
 
@@ -46,7 +46,7 @@ To use reCAPTCHA, create reCAPTCHA v3 keys in the Google reCAPTCHA admin console
 
 = Why does the form not show? =
 
-Both forms show only after the plugin checked the API address and token with Emmie, and Emmie accepted them. Emmie refuses the check while the intake form is switched off under Instroom. Until the check succeeds, the intake form says it is not available, and the booking form shows nothing to visitors and a notice to administrators. Saving the settings repeats the check.
+Both forms show only after the plugin checked the API address and connection code with Emmie, and Emmie accepted them. Emmie refuses the check while the intake form is switched off under Instroom. Until the check succeeds, the intake form says it is not available, and the booking form shows nothing to visitors and a notice to administrators. Saving the settings repeats the check.
 
 = Can I change the /kennismaken address? =
 
@@ -60,7 +60,7 @@ The plugin asks whether to delete its settings as well, and to move every page w
 
 1. Install Emmie Connector, but do not activate it yet.
 2. Deactivate the old plugin. When it asks whether to delete its settings, choose Cancel.
-3. Activate Emmie Connector. Its settings page opens with your settings filled in; click Save & Activate to check them again.
+3. Activate Emmie Connector. Its settings page opens with your settings filled in; click Save and activate to check them again.
 4. Delete the old plugin.
 
 = Which privacy statement does the form link to? =
@@ -71,13 +71,13 @@ The privacy statement of your site, as set under Settings › Privacy. The perso
 
 Turn on `WP_DEBUG` and `WP_DEBUG_LOG` in `wp-config.php`. The plugin then writes each failed call to Emmie to `wp-content/debug.log`.
 
-= Where is the API token kept? =
+= Where is the connection code kept? =
 
 In the WordPress database. When PHP has the OpenSSL extension, as nearly every host has, it is encrypted with the keys from your `wp-config.php`.
 
 == Screenshots ==
 
-1. The settings page. Paste the API address and token from your Emmie; the plugin checks the token right away.
+1. The settings page. Paste the API address and connection code from your Emmie; the plugin checks the code right away.
 2. The intake form on `/kennismaken`, filled in by a visitor.
 3. After sending, the form thanks the visitor and offers to plan an introductory meeting. The visitor is now a new client in your Emmie.
 
@@ -89,8 +89,8 @@ This plugin connects your site to two external services. It contacts them only a
 
 Emmie is the care-management platform of your organisation; the plugin sends the intake form to it. The plugin calls the API address of your own Emmie, which you enter on the settings page.
 
-* When you save the settings, the plugin sends the API token to Emmie to check it.
-* When the intake form is shown, the plugin asks Emmie for the options of its lists (locations, income situations, contact preferences and how visitors found you), with the API token. It keeps them for an hour.
+* When you save the settings, the plugin sends the connection code to Emmie to check it.
+* When the intake form is shown, the plugin asks Emmie for the options of its lists (locations, income situations, contact preferences and how visitors found you), with the connection code. It keeps them for an hour.
 * When a visitor sends the intake form, the plugin sends what the visitor entered to Emmie: name, e-mail address, phone number, address, the chosen options, the contact person if one was given, the comment and any uploaded documents.
 * On a page with the shortcode `[emmie_kennismaking]`, the visitor's browser loads Emmie's booking form (`/kennismaking/widget.js`) from your Emmie, and the visitor's choices go straight to Emmie.
 
@@ -106,6 +106,13 @@ Only when you enter reCAPTCHA keys, the intake form uses Google reCAPTCHA agains
 Google reCAPTCHA is provided by Google: [terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.5.0 =
+* The settings page and the messages use the words Emmie itself uses: API address (API-adres) and connection code (koppelcode) instead of API URL and API token.
+* The intake form asks to "Add a parent, carer or referrer" instead of a support worker.
+* A visitor who fails the reCAPTCHA check gets a plain message instead of the word "verification".
+* Labels and buttons start with a capital letter only, like a sentence.
+* In Dutch, the booking form is called the form for introductory meetings.
 
 = 1.4.3 =
 * New Emmie logo in the plugin icon and banner. No code changes.

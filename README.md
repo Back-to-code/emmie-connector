@@ -4,10 +4,10 @@ A WordPress plugin that connects an organisation's website to [Emmie](https://em
 platform. It adds two things to the site:
 
 - **An intake form** (`[wp2emmie_form]`). A visitor's answers become a new client in the organisation's own Emmie.
-  Once the token checks out, the plugin creates a page `/kennismaken` with this form.
+  Once the connection code checks out, the plugin creates a page `/kennismaken` with this form.
 - **The booking form for introductory meetings** (`[emmie_kennismaking]`), which Emmie draws into the page.
 
-The organisation enters its Emmie API address and an API token under *Settings › Emmie Connector*. Emmie shows both
+The organisation enters its Emmie API address and a connection code (koppelcode) under *Settings › Emmie Connector*. Emmie shows both
 under *Instellingen › Instroom*. reCAPTCHA v3 keys are optional and protect the intake form against bots.
 
 The plugin is maintained by Emmie B.V. This repository is its source; `readme.txt` is the description the plugin
@@ -16,7 +16,7 @@ directory of WordPress.org shows.
 ## Requirements
 
 - PHP 8.0 or higher
-- An organisation on Emmie, and someone there with access to Instroom to make the API token
+- An organisation on Emmie, and someone there with access to Instroom to make the connection code
 
 ## Development
 
@@ -44,10 +44,10 @@ docker compose -f docker-compose.test.yml down -v
 | File | What it does |
 |---|---|
 | `emmie-connector.php` | Plugin header, activation, the setup redirect and the clean-up on deactivation |
-| `admin-settings.php` | The settings page and the token check against Emmie |
+| `admin-settings.php` | The settings page and the check of the connection code against Emmie |
 | `form-handler.php` | The intake form and sending it to Emmie |
 | `booking-form.php` | The booking form for introductory meetings |
-| `class-wp2emmie-data-encryption.php` | Encrypts the API token at rest with the site's own keys |
+| `class-wp2emmie-data-encryption.php` | Encrypts the connection code at rest with the site's own keys |
 | `functions.php` | The Emmie address, logging of failed HTTP calls and the privacy statement link |
 | `languages/` | Source of the Dutch translation, to import on translate.wordpress.org. Not shipped with the plugin |
 

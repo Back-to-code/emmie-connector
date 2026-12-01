@@ -23,12 +23,8 @@ msgstr "Emmie Connector"
 
 #. Description of the plugin
 #: emmie-connector.php
-msgid ""
-"Connects your website to Emmie: an intake form that adds a new client to "
-"your Emmie, and Emmie's booking form for introductory meetings."
-msgstr ""
-"Verbindt uw website met Emmie: een aanmeldformulier dat een nieuwe cliënt in "
-"uw Emmie zet, en het boekformulier van Emmie voor kennismakingsgesprekken."
+msgid "Connects your website to Emmie: an intake form that adds a new client to your Emmie, and Emmie's booking form for introductory meetings."
+msgstr "Verbindt uw website met Emmie: een aanmeldformulier dat een nieuwe cliënt in uw Emmie zet, en het formulier van Emmie voor kennismakingsgesprekken."
 
 #. Author of the plugin
 #: emmie-connector.php
@@ -41,58 +37,48 @@ msgid "https://emmie.nl"
 msgstr "https://emmie.nl"
 
 #: admin-settings.php:40
-msgid "Emmie API Settings"
-msgstr "Emmie API Instellingen"
+msgid "Connection with Emmie"
+msgstr "Verbinding met Emmie"
 
 #: admin-settings.php:47
-msgid "API URL"
-msgstr "API URL"
+msgid "API address"
+msgstr "API-adres"
 
 #: admin-settings.php:55
-msgid "API Token"
-msgstr "API Token"
+msgid "Connection code"
+msgstr "Koppelcode"
 
 #: admin-settings.php:63
-msgid "reCAPTCHA v3 Site Key"
-msgstr "reCAPTCHA v3 Site Sleutel"
+msgid "reCAPTCHA v3 site key"
+msgstr "Sitesleutel (reCAPTCHA v3)"
 
 #: admin-settings.php:71
-msgid "reCAPTCHA v3 Secret Key"
-msgstr "reCAPTCHA v3 Geheime Sleutel"
+msgid "reCAPTCHA v3 secret key"
+msgstr "Geheime sleutel (reCAPTCHA v3)"
 
 #: admin-settings.php:79
 msgid "Booking form"
-msgstr "Boekformulier"
+msgstr "Formulier voor kennismakingsgesprekken"
 
 #: admin-settings.php:88
 msgid "Neutral base style from Emmie"
 msgstr "Neutrale basisopmaak van Emmie"
 
 #: admin-settings.php:89
-msgid ""
-"Without it, your theme styles the booking form of [emmie_kennismaking] "
-"entirely. A shortcode can choose per page with opmaak=\"basis\" or "
-"opmaak=\"geen\"."
-msgstr ""
-"Zonder basisopmaak bepaalt uw thema hoe het boekformulier van "
-"[emmie_kennismaking] eruitziet. Een shortcode kan per pagina kiezen met "
-"opmaak=\"basis\" of opmaak=\"geen\"."
+msgid "Without it, your theme styles the booking form of [emmie_kennismaking] entirely. You can override this per page in the shortcode with opmaak=\"basis\" or opmaak=\"geen\"."
+msgstr "Zonder basisopmaak bepaalt uw thema hoe het formulier voor kennismakingsgesprekken van [emmie_kennismaking] eruitziet. Per pagina kunt u dit aanpassen in de shortcode met opmaak=\"basis\" of opmaak=\"geen\"."
 
 #: admin-settings.php:130
-msgid "Configure Emmie API Connection"
-msgstr "Emmie API verbinding configureren"
+msgid "Connect to Emmie"
+msgstr "Verbinden met Emmie"
 
 #: admin-settings.php:132
-msgid ""
-"Welcome! Please enter your Emmie API credentials to begin using the plugin."
-msgstr ""
-"Welkom! Vul alstublieft uw Emmie API gegevens in om de plugin te gebruiken."
+msgid "Welcome! Enter the API address and connection code from your Emmie to start using the plugin."
+msgstr "Welkom! Vul het API-adres en de koppelcode uit Emmie in om de plugin te gebruiken."
 
 #: admin-settings.php:133
-msgid ""
-"You can find your API credentials in your Emmie app under Settings > Inflow."
-msgstr ""
-"U kunt uw API gegevens vinden in uw Emmie app onder Instellingen > Instroom."
+msgid "You find both in your Emmie under Settings > Inflow."
+msgstr "U vindt ze in Emmie onder Instellingen > Instroom."
 
 #. translators: %s: the address of the WordPress privacy settings
 #: admin-settings.php:139
@@ -108,56 +94,46 @@ msgstr ""
 "formulier zijn van uw organisatie."
 
 #: admin-settings.php:149
-msgid "Save & Activate"
-msgstr "Opslaan & Activeren"
+msgid "Save and activate"
+msgstr "Opslaan en activeren"
 
 #: admin-settings.php:149
-msgid "Save Changes"
-msgstr "Wijzigingen Opslaan"
+msgid "Save changes"
+msgstr "Wijzigingen opslaan"
 
 #: admin-settings.php:188
-msgid "API URL and Token are required"
-msgstr "API URL en token zijn verplicht"
+msgid "API address and connection code are required"
+msgstr "API-adres en koppelcode zijn verplicht"
 
 #. translators: %s: the reason WordPress gives for the failed connection
 #: admin-settings.php:211
 #, php-format
-msgid "Could not connect to the Emmie API: %s"
-msgstr "Kan geen verbinding maken met de API van Emmie: %s"
+msgid "Could not connect to Emmie: %s"
+msgstr "Geen verbinding met Emmie: %s"
 
 #: admin-settings.php:226
-msgid ""
-"API token validation failed. Please check whether your API URL is correct."
-msgstr ""
-"Controle van het API-token mislukt. Controleer alstublieft of uw API URL "
-"juist is."
+msgid "The connection code could not be checked. Check that the API address is correct."
+msgstr "De koppelcode kon niet worden gecontroleerd. Controleer of het API-adres klopt."
 
 #. translators: %d: the HTTP status code Emmie answered with
 #: admin-settings.php:234
 #, php-format
-msgid "API token validation failed (HTTP %d). Please check your token."
-msgstr ""
-"Controle van het API-token mislukt (HTTP %d). Controleer alstublieft uw "
-"token."
+msgid "Emmie did not accept the check (code %d). Check the connection code, and that the intake form is switched on in Emmie."
+msgstr "Emmie accepteerde de controle niet (code %d). Controleer de koppelcode, en of het aanmeldformulier in Emmie aanstaat."
 
 #: admin-settings.php:242
-msgid "API token validated successfully."
-msgstr "API Token succesvol gevalideerd."
+msgid "The connection with Emmie works."
+msgstr "De verbinding met Emmie werkt."
 
 #. translators: %s: a link to the page with the intake form
 #: admin-settings.php:303
 #, php-format
-msgid ""
-"API token validated successfully. The kennismaken page has been created: %s"
-msgstr "API-token gecontroleerd. De pagina \"kennismaken\" is aangemaakt: %s"
+msgid "The connection with Emmie works. The page with the intake form has been created: %s"
+msgstr "De verbinding met Emmie werkt. De pagina met het aanmeldformulier is aangemaakt: %s"
 
 #: booking-form.php:22
-msgid ""
-"The booking form is not shown: enter a valid Emmie API URL and token in the "
-"plugin settings. Visitors see nothing here."
-msgstr ""
-"Het boekformulier wordt niet getoond: vul een geldige Emmie API URL en token "
-"in bij de instellingen van de plugin. Bezoekers zien hier niets."
+msgid "The booking form is not shown: enter the API address and connection code from Emmie in the plugin settings. Visitors see nothing here."
+msgstr "Het formulier voor kennismakingsgesprekken wordt niet getoond: vul het API-adres en de koppelcode uit Emmie in bij de instellingen van de plugin. Bezoekers zien hier niets."
 
 #: booking-form.php:34 form-handler.php:339
 msgid "Plan an introductory meeting"
@@ -180,19 +156,19 @@ msgid "The form is not available"
 msgstr "Het formulier is niet beschikbaar"
 
 #: form-handler.php:106
-msgid "First Name"
+msgid "First name"
 msgstr "Voornaam"
 
 #: form-handler.php:115
-msgid "Last Name"
+msgid "Last name"
 msgstr "Achternaam"
 
 #: form-handler.php:124
-msgid "Email Address"
+msgid "Email address"
 msgstr "E-mailadres"
 
 #: form-handler.php:133
-msgid "Telephone Number"
+msgid "Phone number"
 msgstr "Telefoonnummer"
 
 #: form-handler.php:144
@@ -200,7 +176,7 @@ msgid "Street"
 msgstr "Straat"
 
 #: form-handler.php:148
-msgid "House Number"
+msgid "House number"
 msgstr "Huisnummer"
 
 #: form-handler.php:152
@@ -208,7 +184,7 @@ msgid "Addition"
 msgstr "Toevoeging"
 
 #: form-handler.php:156
-msgid "Zipcode"
+msgid "Postal code"
 msgstr "Postcode"
 
 #: form-handler.php:160
@@ -224,7 +200,7 @@ msgid "Select a location"
 msgstr "Selecteer een locatie"
 
 #: form-handler.php:187
-msgid "Income Situation"
+msgid "Income situation"
 msgstr "Inkomenssituatie"
 
 #: form-handler.php:189
@@ -232,7 +208,7 @@ msgid "Select income situation"
 msgstr "Selecteer inkomenssituatie"
 
 #: form-handler.php:203
-msgid "Contact Preference"
+msgid "Contact preference"
 msgstr "Contactvoorkeur"
 
 #: form-handler.php:205
@@ -240,15 +216,15 @@ msgid "Select contact preference"
 msgstr "Selecteer contactvoorkeur"
 
 #: form-handler.php:221
-msgid "Add a support worker or contact person"
-msgstr "Begeleider of contactpersoon toevoegen"
+msgid "Add a parent, carer or referrer"
+msgstr "Ouder, verzorger of verwijzer toevoegen"
 
 #: form-handler.php:226
-msgid "Contact First Name"
+msgid "Contact first name"
 msgstr "Voornaam contactpersoon"
 
 #: form-handler.php:230
-msgid "Contact Last Name"
+msgid "Contact last name"
 msgstr "Achternaam contactpersoon"
 
 #: form-handler.php:234
@@ -256,11 +232,11 @@ msgid "Organisation"
 msgstr "Organisatie"
 
 #: form-handler.php:238
-msgid "Contact Email"
+msgid "Contact email"
 msgstr "E-mailadres contactpersoon"
 
 #: form-handler.php:242
-msgid "Contact Phone Number"
+msgid "Contact phone number"
 msgstr "Telefoonnummer contactpersoon"
 
 #: form-handler.php:248
@@ -297,7 +273,7 @@ msgid "Remarks"
 msgstr "Opmerkingen"
 
 #: form-handler.php:294
-msgid "Personal Data"
+msgid "Personal data"
 msgstr "Persoonsgegevens"
 
 #. translators: %s: the address of the privacy statement
@@ -321,15 +297,15 @@ msgstr ""
 "Beveiligingscontrole mislukt. Laad de pagina opnieuw en probeer het nog eens."
 
 #: form-handler.php:394
-msgid "You must agree to share the submitted personal data"
+msgid "You must agree to the processing of your personal data"
 msgstr "U moet akkoord gaan met de verwerking van uw persoonsgegevens"
 
 #: form-handler.php:397
-msgid "First Name is required"
+msgid "First name is required"
 msgstr "Voornaam is verplicht"
 
 #: form-handler.php:400
-msgid "Last Name is required"
+msgid "Last name is required"
 msgstr "Achternaam is verplicht"
 
 #: form-handler.php:405
@@ -345,29 +321,28 @@ msgid "Location is required"
 msgstr "Locatie is verplicht"
 
 #: form-handler.php:421
-msgid "How did you find us:"
-msgstr "Hoe bij ons terechtgekomen:"
+msgid "How the visitor found us:"
+msgstr "Hoe de bezoeker ons vond:"
 
 #: form-handler.php:429
-msgid "Please complete the reCAPTCHA verification."
-msgstr "Bevestig alstublieft de reCAPTCHA verificatie."
+msgid "The spam check did not run. Please reload the page and try again."
+msgstr "De spamcontrole is niet uitgevoerd. Laad de pagina opnieuw en probeer het nog eens."
 
 #: form-handler.php:442
-msgid "reCAPTCHA verification failed. Please try again."
-msgstr "reCAPTCHA verificatie mislukt."
+msgid "We could not confirm that you are not a robot. Please try again."
+msgstr "We konden niet vaststellen dat u een mens bent. Probeer het opnieuw."
 
 #: form-handler.php:452
 msgid "Please correct the errors above before submitting."
-msgstr ""
-"Verbeter alstublieft de fouten in het formulier voordat u op Verzenden klikt."
+msgstr "Verbeter de fouten in het formulier en verstuur het opnieuw."
 
 #: form-handler.php:465
-msgid "API not configured. Please contact support."
-msgstr "API niet ingesteld. Neem alstublieft contact op met de beheerder."
+msgid "The form is not set up yet. Please contact the organisation."
+msgstr "Het formulier is nog niet ingesteld. Neem contact op met de organisatie."
 
 #: form-handler.php:584
 msgid "Submission failed:"
-msgstr "Verzending mislukt:"
+msgstr "Versturen lukte niet:"
 
 #: form-handler.php:593
 msgid "Thank you! Your information has been submitted."

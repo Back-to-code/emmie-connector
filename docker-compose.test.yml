@@ -9,9 +9,9 @@
 #      php backend/artisan tinker → $customer->domains()->firstOrCreate(['domain' => 'script.emmie.test']);
 #   3. Update extra_hosts below to match that domain
 #   4. Open http://localhost:8080, finish WP wizard, activate the plugin
-#   5. In Emmie, under Instellingen > Instroom, switch on the intake form and make an API token
-#   6. In the plugin settings, set the API URL to http://script.emmie.test:8000/api (as Emmie shows it; without
-#      /api works too) and paste the token
+#   5. In Emmie, under Instellingen > Instroom, switch on the intake form and make a connection code
+#   6. In the plugin settings, set the API address to http://script.emmie.test:8000/api (as Emmie shows it; without
+#      /api works too) and paste the connection code
 #
 # Teardown:
 #   docker compose -f docker-compose.test.yml down -v
