@@ -347,3 +347,15 @@ msgstr "Versturen lukte niet:"
 #: form-handler.php:593
 msgid "Thank you! Your information has been submitted."
 msgstr "Bedankt! Uw gegevens zijn verstuurd."
+
+#: form-handler.php:140
+msgid "The form is temporarily unavailable. Please try again later."
+msgstr "Het formulier is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+
+#: form-handler.php:669
+msgid "One of your documents is too large. Please remove it or attach a smaller file."
+msgstr "Een van uw documenten is te groot. Verwijder het of voeg een kleiner bestand toe."
+
+#: form-handler.php:595 form-handler.php:675 form-handler.php:681
+msgid "One of your documents could not be uploaded. Please attach it again."
+msgstr "Een van uw documenten kon niet worden geüpload. Voeg het opnieuw toe."

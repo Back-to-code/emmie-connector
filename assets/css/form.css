@@ -9,7 +9,8 @@
     display: block;
 }
 
-#emmie-form label.required::after {
+#emmie-form label.required::after,
+#emmie-form legend.required::after {
     content: '*';
     color: #dc3232;
 }
@@ -29,4 +30,10 @@
 #emmie-form .wp2emmie-referral-other {
     display: none;
     margin-top: 5px;
+}
+
+#emmie-form .wp2emmie-privacy {
+    border: 0;
+    margin: 0;
+    padding: 0;
 }

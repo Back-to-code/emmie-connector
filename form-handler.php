@@ -23,13 +23,45 @@ function wp2emmie_register_form_assets(): void
 }
 
 /**
- * Fetch intake form options from the API, cached in a transient for 1 hour.
+ * Keeps the rows of each dropdown list that carry a non-empty scalar `name` (and `id`, except for referral sources,
+ * which post their name), and drops the rest. Returns null without at least one location: submission requires one,
+ * so without it the form cannot be sent.
+ *
+ * @return array<string, list<array<string, mixed>>>|null
+ */
+function wp2emmie_normalize_intake_options(mixed $options): ?array
+{
+    if (!\is_array($options)) {
+        return null;
+    }
+
+    $filled = static fn(mixed $field): bool => is_scalar($field) && (string) $field !== '';
+    $normalized = [];
+    foreach (['locations' => true, 'income_situations' => true, 'contact_preferences' => true, 'referral_sources' => false] as $list => $needs_id) {
+        $normalized[$list] = [];
+        foreach (\is_array($options[$list] ?? null) ? $options[$list] : [] as $row) {
+            if (\is_array($row) && $filled($row['name'] ?? null) && (!$needs_id || $filled($row['id'] ?? null))) {
+                $normalized[$list][] = $row;
+            }
+        }
+    }
+
+    return $normalized['locations'] === [] ? null : $normalized;
+}
+
+/**
+ * Fetch intake form options from the API, cached in a transient for 1 hour. Returns null when Emmie gives no
+ * usable options; only a usable payload is cached.
  */
 function wp2emmie_get_intake_options(): ?array
 {
     $cached = get_transient('wp2emmie_intake_options');
     if ($cached !== false) {
-        return $cached;
+        $cached = wp2emmie_normalize_intake_options($cached);
+        if ($cached !== null) {
+            return $cached;
+        }
+        delete_transient('wp2emmie_intake_options');
     }
 
     $emmie_origin = wp2emmie_emmie_origin();
@@ -51,10 +83,15 @@ function wp2emmie_get_intake_options(): ?array
 
     $code = wp_remote_retrieve_response_code($response);
     if ($code !== 200) {
+        wp2emmie_log('Intake options from Emmie failed: HTTP ' . $code . ' (' . wp_remote_retrieve_response_message($response) . ')');
         return null;
     }
 
-    $options = json_decode(wp_remote_retrieve_body($response), true);
+    $options = wp2emmie_normalize_intake_options(json_decode(wp_remote_retrieve_body($response), true));
+    if ($options === null) {
+        wp2emmie_log('Intake options from Emmie are unusable: no valid locations in the response');
+        return null;
+    }
     set_transient('wp2emmie_intake_options', $options, HOUR_IN_SECONDS);
 
     return $options;
@@ -76,8 +113,6 @@ function wp2emmie_render_form(): string
         wp_enqueue_script('wp2emmie-recaptcha');
     }
 
-    $options = wp2emmie_get_intake_options();
-
     // A cached copy of this page would carry a nonce that has expired, and every visitor's submission would fail.
     // DONOTCACHEPAGE is the name page-caching plugins read, so it cannot carry this plugin's prefix.
     if (!\defined('DONOTCACHEPAGE')) {
@@ -93,6 +128,18 @@ function wp2emmie_render_form(): string
         $submission_result = wp2emmie_process_form();
     }
     $submission_success = $submission_result !== null && $submission_result['success'];
+
+    // A submission does not need the options, so one posted from a form opened before Emmie stopped giving them
+    // still goes through; only a form that cannot be filled is replaced.
+    $options = wp2emmie_get_intake_options();
+    if ($options === null) {
+        if ($submission_success) {
+            return '<div style="color:green;">' . esc_html($submission_result['message']) . '</div>'
+                . '<p><a class="wp2emmie-booking-button button" href="' . esc_url(wp2emmie_booking_page_url()) . '">' . esc_html__('Plan an introductory meeting', 'emmie-connector') . '</a></p>';
+        }
+        return '<div class="wp2emmie-unavailable" role="alert">' . esc_html__('The form is temporarily unavailable. Please try again later.', 'emmie-connector') . '</div>';
+    }
+
     $errors = $submission_result['errors'] ?? [];
     $values = $submission_success ? [] : ($submission_result['values'] ?? []);
     $value = static fn(string $name): string => isset($values[$name]) ? (string) $values[$name] : '';
@@ -277,8 +324,11 @@ function wp2emmie_render_form(): string
         <!-- File upload -->
         <p>
             <label for="documents"><?php esc_html_e('Documents', 'emmie-connector'); ?></label><br>
-            <input type="file" name="documents[]" multiple accept=".doc,.docx,.rtf,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.pdf">
+            <input type="file" name="documents[]" multiple accept=".doc,.docx,.rtf,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.pdf" class="<?php echo esc_attr($error_class('documents')); ?>">
             <small><?php esc_html_e('Allowed formats: doc, docx, rtf, xls, xlsx, txt, jpg, jpeg, png, pdf. Max 40MB per file.', 'emmie-connector'); ?></small>
+            <?php if (isset($errors['documents'])) { ?>
+                <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['documents']); ?></span>
+            <?php } ?>
         </p>
         <br>
 
@@ -292,21 +342,23 @@ function wp2emmie_render_form(): string
         </p>
         <br>
 
-        <p>
-            <label for="privacy_checkbox" class="required"><?php esc_html_e('Personal data', 'emmie-connector'); ?></label><br>
-            <input type="checkbox" name="privacy_checkbox" id="privacy_checkbox" <?php checked($value('privacy_checkbox'), '1'); ?>> <br>
+        <fieldset class="wp2emmie-privacy">
+            <legend class="required"><?php esc_html_e('Personal data', 'emmie-connector'); ?></legend>
+            <label>
+                <input type="checkbox" name="privacy_checkbox" id="privacy_checkbox" required class="<?php echo esc_attr($error_class('privacy_checkbox')); ?>" <?php echo isset($errors['privacy_checkbox']) ? 'aria-invalid="true" aria-describedby="privacy_checkbox_error"' : ''; ?> <?php checked($value('privacy_checkbox'), '1'); ?>>
+                <?php echo wp_kses(
+                    \sprintf(
+                        // translators: %s: the address of the privacy statement
+                        __('By checking this box, you agree to the processing of your personal data according to the <a href="%s" target="_blank">privacy statement</a>', 'emmie-connector'),
+                        esc_url(wp2emmie_privacy_policy_url()),
+                    ),
+                    ['a' => ['href' => true, 'target' => true]],
+                ); ?>
+            </label>
             <?php if (isset($errors['privacy_checkbox'])) { ?>
-                <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['privacy_checkbox']); ?></span>
+                <span class="wp2emmie-error-text" id="privacy_checkbox_error"><?php echo esc_html((string) $errors['privacy_checkbox']); ?></span>
             <?php } ?>
-            <?php echo wp_kses(
-                \sprintf(
-                    // translators: %s: the address of the privacy statement
-                    __('By checking this box, you agree to the processing of your personal data according to the <a href="%s" target="_blank">privacy statement</a>', 'emmie-connector'),
-                    esc_url(wp2emmie_privacy_policy_url()),
-                ),
-                ['a' => ['href' => true, 'target' => true]],
-            ); ?>
-        </p>
+        </fieldset>
         <br>
         <?php if ($site_key !== '') { ?>
             <p>
@@ -446,6 +498,12 @@ function wp2emmie_process_form(): array
         }
     }
 
+    $documents = wp2emmie_check_uploaded_documents();
+    if (\is_string($documents)) {
+        $errors['documents'] = $documents;
+        $documents = [];
+    }
+
     if (!empty($errors)) {
         return [
             'success' => false,
@@ -527,30 +585,22 @@ function wp2emmie_process_form(): array
         $body .= "{$value}\r\n";
     }
 
-    // Append files
-    $document_count = isset($_FILES['documents']['error']) && \is_array($_FILES['documents']['error']) ? \count($_FILES['documents']['error']) : 0;
-    for ($i = 0; $i < $document_count; $i++) {
-        if (
-            !isset($_FILES['documents']['error'][$i], $_FILES['documents']['tmp_name'][$i], $_FILES['documents']['name'][$i], $_FILES['documents']['type'][$i])
-            || (int) $_FILES['documents']['error'][$i] !== \UPLOAD_ERR_OK
-        ) {
-            continue;
-        }
-        // A path PHP chose for the upload; is_uploaded_file() is its check, no sanitising applies.
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-        $tmp_name = (string) $_FILES['documents']['tmp_name'][$i];
-        if (!is_uploaded_file($tmp_name)) {
-            continue;
-        }
-        $filename = sanitize_file_name(wp_unslash($_FILES['documents']['name'][$i]));
-        $mime = sanitize_mime_type(wp_unslash($_FILES['documents']['type'][$i]));
-        // The temporary upload on this server, not a URL.
+    foreach ($documents as $document) {
+        // The temporary upload on this server, not a URL. Read here, straight into the body, so no file is held twice.
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-        $content = (string) file_get_contents($tmp_name);
-
+        $content = file_get_contents($document['tmp_name']);
+        if ($content === false) {
+            return [
+                'success' => false,
+                'errors' => ['documents' => __('One of your documents could not be uploaded. Please attach it again.', 'emmie-connector')],
+                'values' => $values,
+                'message' => __('Please correct the errors above before submitting.', 'emmie-connector'),
+                'details' => [],
+            ];
+        }
         $body .= "--{$boundary}\r\n";
-        $body .= "Content-Disposition: form-data; name=\"documents[]\"; filename=\"{$filename}\"\r\n";
-        $body .= "Content-Type: {$mime}\r\n\r\n";
+        $body .= "Content-Disposition: form-data; name=\"documents[]\"; filename=\"{$document['filename']}\"\r\n";
+        $body .= "Content-Type: {$document['mime']}\r\n\r\n";
         $body .= $content . "\r\n";
     }
 
@@ -595,4 +645,48 @@ function wp2emmie_process_form(): array
         'message' => __('Thank you! Your information has been submitted.', 'emmie-connector'),
         'details' => [],
     ];
+}
+
+/**
+ * Checks the files posted as documents[] without reading them. An empty file input posts one entry with UPLOAD_ERR_NO_FILE, which is
+ * skipped; any other failure rejects the whole submission, so an intake never reaches Emmie without a file the
+ * visitor attached.
+ *
+ * @return list<array{tmp_name: string, filename: string, mime: string}>|string The documents, or the error to show.
+ */
+function wp2emmie_check_uploaded_documents(): array|string
+{
+    // Only called from wp2emmie_process_form(), after its nonce check.
+    // phpcs:disable WordPress.Security.NonceVerification.Missing
+    $document_count = isset($_FILES['documents']['error']) && \is_array($_FILES['documents']['error']) ? \count($_FILES['documents']['error']) : 0;
+    $documents = [];
+    for ($i = 0; $i < $document_count; $i++) {
+        $error = isset($_FILES['documents']['error'][$i]) ? (int) $_FILES['documents']['error'][$i] : \UPLOAD_ERR_NO_FILE;
+        if ($error === \UPLOAD_ERR_NO_FILE) {
+            continue;
+        }
+        if ($error === \UPLOAD_ERR_INI_SIZE || $error === \UPLOAD_ERR_FORM_SIZE) {
+            return __('One of your documents is too large. Please remove it or attach a smaller file.', 'emmie-connector');
+        }
+        if (
+            $error !== \UPLOAD_ERR_OK
+            || !isset($_FILES['documents']['tmp_name'][$i], $_FILES['documents']['name'][$i], $_FILES['documents']['type'][$i])
+        ) {
+            return __('One of your documents could not be uploaded. Please attach it again.', 'emmie-connector');
+        }
+        // A path PHP chose for the upload; is_uploaded_file() is its check, no sanitising applies.
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        $tmp_name = (string) $_FILES['documents']['tmp_name'][$i];
+        if (!is_uploaded_file($tmp_name) || !is_readable($tmp_name)) {
+            return __('One of your documents could not be uploaded. Please attach it again.', 'emmie-connector');
+        }
+        $documents[] = [
+            'tmp_name' => $tmp_name,
+            'filename' => sanitize_file_name(wp_unslash($_FILES['documents']['name'][$i])),
+            'mime' => sanitize_mime_type(wp_unslash($_FILES['documents']['type'][$i])),
+        ];
+    }
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
+
+    return $documents;
 }
