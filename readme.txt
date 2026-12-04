@@ -4,7 +4,7 @@ Tags: intake form, booking, care, healthcare, emmie
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,11 @@ Only when you enter reCAPTCHA keys, the intake form uses Google reCAPTCHA agains
 Google reCAPTCHA is provided by Google: [terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.6.0 =
+* When Emmie returns no usable options, the intake form says it is temporarily unavailable instead of showing a form that cannot be sent.
+* An attachment that fails to upload stops the submission with a message at the documents field, instead of the intake being sent without it.
+* The privacy consent checkbox and its statement are one label in a "Personal data" fieldset, and the checkbox is required. A theme that styles #privacy_checkbox through its parent paragraph needs to follow.
 
 = 1.5.0 =
 * The settings page and the messages use the words Emmie itself uses: API address (API-adres) and connection code (koppelcode) instead of API URL and API token.
