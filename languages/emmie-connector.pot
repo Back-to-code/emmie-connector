@@ -325,3 +325,15 @@ msgstr ""
 #: form-handler.php:593
 msgid "Thank you! Your information has been submitted."
 msgstr ""
+
+#: form-handler.php:140
+msgid "The form is temporarily unavailable. Please try again later."
+msgstr ""
+
+#: form-handler.php:669
+msgid "One of your documents is too large. Please remove it or attach a smaller file."
+msgstr ""
+
+#: form-handler.php:595 form-handler.php:675 form-handler.php:681
+msgid "One of your documents could not be uploaded. Please attach it again."
+msgstr ""
