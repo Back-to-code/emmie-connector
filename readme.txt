@@ -4,7 +4,7 @@ Tags: intake form, booking, care, healthcare, emmie
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,9 @@ Only when you enter reCAPTCHA keys, the intake form uses Google reCAPTCHA agains
 Google reCAPTCHA is provided by Google: [terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.6.1 =
+* After a successful submission the intake form shows only the thank-you message and the button to plan an introductory meeting, instead of an emptied form with the message below it.
 
 = 1.6.0 =
 * When Emmie returns no usable options, the intake form says it is temporarily unavailable instead of showing a form that cannot be sent.

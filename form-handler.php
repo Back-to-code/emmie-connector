@@ -127,21 +127,20 @@ function wp2emmie_render_form(): string
     if (isset($_POST['emmie_form_nonce'])) {
         $submission_result = wp2emmie_process_form();
     }
-    $submission_success = $submission_result !== null && $submission_result['success'];
+    if ($submission_result !== null && $submission_result['success']) {
+        return '<div style="color:green;" role="status">' . esc_html($submission_result['message']) . '</div>'
+            . '<p><a class="wp2emmie-booking-button button" href="' . esc_url(wp2emmie_booking_page_url()) . '">' . esc_html__('Plan an introductory meeting', 'emmie-connector') . '</a></p>';
+    }
 
     // A submission does not need the options, so one posted from a form opened before Emmie stopped giving them
     // still goes through; only a form that cannot be filled is replaced.
     $options = wp2emmie_get_intake_options();
     if ($options === null) {
-        if ($submission_success) {
-            return '<div style="color:green;">' . esc_html($submission_result['message']) . '</div>'
-                . '<p><a class="wp2emmie-booking-button button" href="' . esc_url(wp2emmie_booking_page_url()) . '">' . esc_html__('Plan an introductory meeting', 'emmie-connector') . '</a></p>';
-        }
         return '<div class="wp2emmie-unavailable" role="alert">' . esc_html__('The form is temporarily unavailable. Please try again later.', 'emmie-connector') . '</div>';
     }
 
     $errors = $submission_result['errors'] ?? [];
-    $values = $submission_success ? [] : ($submission_result['values'] ?? []);
+    $values = $submission_result['values'] ?? [];
     $value = static fn(string $name): string => isset($values[$name]) ? (string) $values[$name] : '';
     $error_class = static fn(string $name): string => isset($errors[$name]) ? 'wp2emmie-field-error' : '';
 
@@ -382,15 +381,11 @@ function wp2emmie_render_form(): string
 
 <?php
     if ($submission_result !== null) {
-        echo '<div style="color:' . ($submission_success ? 'green' : 'red') . ';">' . esc_html($submission_result['message']);
+        echo '<div style="color:red;">' . esc_html($submission_result['message']);
         foreach ($submission_result['details'] as $detail) {
             echo '<p>' . esc_html($detail) . '</p>';
         }
         echo '</div>';
-    }
-
-    if ($submission_success) {
-        echo '<p><a class="wp2emmie-booking-button button" href="' . esc_url(wp2emmie_booking_page_url()) . '">' . esc_html__('Plan an introductory meeting', 'emmie-connector') . '</a></p>';
     }
 
     return (string) ob_get_clean();
