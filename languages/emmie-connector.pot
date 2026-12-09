@@ -311,7 +311,7 @@ msgid "We could not confirm that you are not a robot. Please try again."
 msgstr ""
 
 #: form-handler.php:452
-msgid "Please correct the errors above before submitting."
+msgid "Please correct the marked fields and submit the form again."
 msgstr ""
 
 #: form-handler.php:465
@@ -336,4 +336,12 @@ msgstr ""
 
 #: form-handler.php:595 form-handler.php:675 form-handler.php:681
 msgid "One of your documents could not be uploaded. Please attach it again."
+msgstr ""
+
+#: form-handler.php
+msgid "We will contact you soon. You do not need to fill in the form again."
+msgstr ""
+
+#: form-handler.php
+msgid "Sending…"
 msgstr ""
