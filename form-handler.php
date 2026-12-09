@@ -6,6 +6,59 @@ declare(strict_types = 1);
 
 add_shortcode('wp2emmie_form', 'wp2emmie_render_form');
 add_action('wp_enqueue_scripts', 'wp2emmie_register_form_assets');
+add_action('template_redirect', 'wp2emmie_handle_submission');
+
+/**
+ * Sends a posted intake before the page is drawn. A sent intake redirects to the same page, which then shows only the
+ * thank-you message (post/redirect/get): the visitor sees at once that it arrived, and reloading the page or going
+ * back cannot send it again. A form whose page content does not hold the shortcode (a page builder) is still sent
+ * where the form is drawn.
+ */
+function wp2emmie_handle_submission(): void
+{
+    $post = get_post();
+    // This only detects a submission: wp2emmie_process_form() verifies the nonce before it reads any field.
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    if (!isset($_POST['emmie_form_nonce']) || !is_singular() || !$post instanceof WP_Post || !has_shortcode($post->post_content, 'wp2emmie_form')) {
+        return;
+    }
+
+    $result = wp2emmie_process_form();
+    if ($result['success']) {
+        wp_safe_redirect(add_query_arg('wp2emmie', 'sent') . '#wp2emmie-result', 303);
+        exit;
+    }
+
+    wp2emmie_submission_result($result);
+}
+
+/**
+ * The result of the submission this request handled, kept from wp2emmie_handle_submission() for the form.
+ *
+ * @param array{success: bool, errors: array<string, string>, values: array<string, string>, message: string, details: list<string>}|null $result
+ * @return array{success: bool, errors: array<string, string>, values: array<string, string>, message: string, details: list<string>}|null
+ */
+function wp2emmie_submission_result(?array $result = null): ?array
+{
+    static $stored = null;
+    if ($result !== null) {
+        $stored = $result;
+    }
+
+    return $stored;
+}
+
+/**
+ * What a visitor sees once the intake arrived: the thank-you message in place of the form, so nobody fills it in again.
+ */
+function wp2emmie_render_sent(): string
+{
+    return '<div id="wp2emmie-result" class="wp2emmie-result wp2emmie-result-success" role="status">'
+        . '<p><strong>' . esc_html__('Thank you! Your information has been submitted.', 'emmie-connector') . '</strong></p>'
+        . '<p>' . esc_html__('We will contact you soon. You do not need to fill in the form again.', 'emmie-connector') . '</p>'
+        . '</div>'
+        . '<p><a class="wp2emmie-booking-button button" href="' . esc_url(wp2emmie_booking_page_url()) . '">' . esc_html__('Plan an introductory meeting', 'emmie-connector') . '</a></p>';
+}
 
 function wp2emmie_register_form_assets(): void
 {
@@ -120,34 +173,46 @@ function wp2emmie_render_form(): string
         \define('DONOTCACHEPAGE', true);
     }
 
-    // Process submission first so we know whether to prefill or clear values. This only detects a submission:
-    // wp2emmie_process_form() verifies the nonce before it reads any field.
-    $submission_result = null;
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing
-    if (isset($_POST['emmie_form_nonce'])) {
-        $submission_result = wp2emmie_process_form();
+    // The page a sent intake redirects to. The parameter only picks this message; it sends and shows nothing else.
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
+    if (isset($_GET['wp2emmie']) && $_GET['wp2emmie'] === 'sent' && !isset($_POST['emmie_form_nonce'])) {
+        return wp2emmie_render_sent();
     }
-    $submission_success = $submission_result !== null && $submission_result['success'];
+
+    // Usually wp2emmie_handle_submission() sent it already. This only detects a submission: wp2emmie_process_form()
+    // verifies the nonce before it reads any field.
+    $submission_result = wp2emmie_submission_result();
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing
+    if ($submission_result === null && isset($_POST['emmie_form_nonce'])) {
+        $submission_result = wp2emmie_submission_result(wp2emmie_process_form());
+    }
+    if ($submission_result !== null && $submission_result['success']) {
+        return wp2emmie_render_sent();
+    }
 
     // A submission does not need the options, so one posted from a form opened before Emmie stopped giving them
     // still goes through; only a form that cannot be filled is replaced.
     $options = wp2emmie_get_intake_options();
     if ($options === null) {
-        if ($submission_success) {
-            return '<div style="color:green;">' . esc_html($submission_result['message']) . '</div>'
-                . '<p><a class="wp2emmie-booking-button button" href="' . esc_url(wp2emmie_booking_page_url()) . '">' . esc_html__('Plan an introductory meeting', 'emmie-connector') . '</a></p>';
-        }
         return '<div class="wp2emmie-unavailable" role="alert">' . esc_html__('The form is temporarily unavailable. Please try again later.', 'emmie-connector') . '</div>';
     }
 
     $errors = $submission_result['errors'] ?? [];
-    $values = $submission_success ? [] : ($submission_result['values'] ?? []);
+    $values = $submission_result['values'] ?? [];
     $value = static fn(string $name): string => isset($values[$name]) ? (string) $values[$name] : '';
     $error_class = static fn(string $name): string => isset($errors[$name]) ? 'wp2emmie-field-error' : '';
 
     ob_start();
+    if ($submission_result !== null) {
+        // Above the form, and the form posts to this anchor, so the visitor lands on what went wrong.
+        echo '<div id="wp2emmie-result" class="wp2emmie-result wp2emmie-result-error" role="alert"><p>' . esc_html($submission_result['message']) . '</p>';
+        foreach ($submission_result['details'] as $detail) {
+            echo '<p>' . esc_html($detail) . '</p>';
+        }
+        echo '</div>';
+    }
     ?>
-    <form method="post" id="emmie-form" enctype="multipart/form-data">
+    <form method="post" id="emmie-form" action="#wp2emmie-result" enctype="multipart/form-data">
         <?php wp_nonce_field('emmie_form_action', 'emmie_form_nonce'); ?>
 
         <!-- Required fields -->
@@ -366,7 +431,8 @@ function wp2emmie_render_form(): string
                     class="g-recaptcha"
                     data-sitekey="<?php echo esc_attr($site_key); ?>"
                     data-callback="wp2emmieRecaptchaSubmit"
-                    data-action="submit">
+                    data-action="submit"
+                    data-sending-label="<?php esc_attr_e('Sending…', 'emmie-connector'); ?>">
                     <?php esc_html_e('Submit', 'emmie-connector'); ?>
                 </button>
                 <?php if (isset($errors['recaptcha'])) { ?>
@@ -375,24 +441,12 @@ function wp2emmie_render_form(): string
             </p>
         <?php } else { ?>
             <p>
-                <button type="submit"><?php esc_html_e('Submit', 'emmie-connector'); ?></button>
+                <button type="submit" data-sending-label="<?php esc_attr_e('Sending…', 'emmie-connector'); ?>"><?php esc_html_e('Submit', 'emmie-connector'); ?></button>
             </p>
         <?php } ?>
     </form>
 
 <?php
-    if ($submission_result !== null) {
-        echo '<div style="color:' . ($submission_success ? 'green' : 'red') . ';">' . esc_html($submission_result['message']);
-        foreach ($submission_result['details'] as $detail) {
-            echo '<p>' . esc_html($detail) . '</p>';
-        }
-        echo '</div>';
-    }
-
-    if ($submission_success) {
-        echo '<p><a class="wp2emmie-booking-button button" href="' . esc_url(wp2emmie_booking_page_url()) . '">' . esc_html__('Plan an introductory meeting', 'emmie-connector') . '</a></p>';
-    }
-
     return (string) ob_get_clean();
 }
 
@@ -509,7 +563,7 @@ function wp2emmie_process_form(): array
             'success' => false,
             'errors' => $errors,
             'values' => $values,
-            'message' => __('Please correct the errors above before submitting.', 'emmie-connector'),
+            'message' => __('Please correct the marked fields and submit the form again.', 'emmie-connector'),
             'details' => [],
         ];
     }
@@ -594,7 +648,7 @@ function wp2emmie_process_form(): array
                 'success' => false,
                 'errors' => ['documents' => __('One of your documents could not be uploaded. Please attach it again.', 'emmie-connector')],
                 'values' => $values,
-                'message' => __('Please correct the errors above before submitting.', 'emmie-connector'),
+                'message' => __('Please correct the marked fields and submit the form again.', 'emmie-connector'),
                 'details' => [],
             ];
         }

@@ -2,9 +2,9 @@
 Contributors: emmieapp
 Tags: intake form, booking, care, healthcare, emmie
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,12 @@ Only when you enter reCAPTCHA keys, the intake form uses Google reCAPTCHA agains
 Google reCAPTCHA is provided by Google: [terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
 
 == Changelog ==
+
+= 1.6.1 =
+* After a sent intake the page shows only the thank-you message, at the top, instead of an empty form with the message far below it. Visitors who did not see that message filled in the form again.
+* Reloading the page or going back after sending no longer sends the intake again.
+* The submit button turns off and says it is sending until the page changes, so a second click sends nothing.
+* A message about what went wrong now stands above the form, and the page opens at it.
 
 = 1.6.0 =
 * When Emmie returns no usable options, the intake form says it is temporarily unavailable instead of showing a form that cannot be sent.
