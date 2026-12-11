@@ -24,7 +24,7 @@ msgstr "Emmie Connector"
 #. Description of the plugin
 #: emmie-connector.php
 msgid "Connects your website to Emmie: an intake form that adds a new client to your Emmie, and Emmie's booking form for introductory meetings."
-msgstr "Verbindt uw website met Emmie: een aanmeldformulier dat een nieuwe cliënt in uw Emmie zet, en het formulier van Emmie voor kennismakingsgesprekken."
+msgstr "Verbindt je website met Emmie: een aanmeldformulier dat een nieuwe cliënt in jouw Emmie zet, en het formulier van Emmie voor kennismakingsgesprekken."
 
 #. Author of the plugin
 #: emmie-connector.php
@@ -66,7 +66,7 @@ msgstr "Neutrale basisopmaak van Emmie"
 
 #: admin-settings.php:89
 msgid "For the intake form and the booking form. Without it, your theme styles both forms entirely. You can override this per form in the shortcode with opmaak=\"basis\" or opmaak=\"geen\"."
-msgstr "Geldt voor het aanmeldformulier en het formulier voor kennismakingsgesprekken. Zonder basisopmaak bepaalt uw thema hoe beide formulieren eruitzien. Per formulier kunt u dit aanpassen in de shortcode met opmaak=\"basis\" of opmaak=\"geen\"."
+msgstr "Geldt voor het aanmeldformulier en het formulier voor kennismakingsgesprekken. Zonder basisopmaak bepaalt je thema hoe beide formulieren eruitzien. Per formulier kun je dit aanpassen in de shortcode met opmaak=\"basis\" of opmaak=\"geen\"."
 
 #: admin-settings.php:130
 msgid "Connect to Emmie"
@@ -78,7 +78,7 @@ msgstr "Welkom! Vul het API-adres en de koppelcode uit Emmie in om de plugin te 
 
 #: admin-settings.php:133
 msgid "You find both in your Emmie under Settings > Inflow."
-msgstr "U vindt ze in Emmie onder Instellingen > Instroom."
+msgstr "Je vindt ze in Emmie onder Instellingen > Instroom."
 
 #. translators: %s: the address of the WordPress privacy settings
 #: admin-settings.php:139
@@ -89,9 +89,9 @@ msgid ""
 "Privacy</a>: the personal data from the form are yours."
 msgstr ""
 "Het aanmeldformulier linkt naar de privacyverklaring van Emmie, omdat deze "
-"site er geen heeft. Kies uw eigen privacyverklaring onder <a "
+"site er geen heeft. Kies je eigen privacyverklaring onder <a "
 "href=\"%s\">Instellingen &gt; Privacy</a>: de persoonsgegevens uit het "
-"formulier zijn van uw organisatie."
+"formulier zijn van jouw organisatie."
 
 #: admin-settings.php:149
 msgid "Save and activate"
@@ -103,7 +103,7 @@ msgstr "Wijzigingen opslaan"
 
 #: admin-settings.php:188
 msgid "API address and connection code are required"
-msgstr "API-adres en koppelcode zijn verplicht"
+msgstr "API-adres en koppelcode zijn vereist"
 
 #. translators: %s: the reason WordPress gives for the failed connection
 #: admin-settings.php:211
@@ -148,7 +148,7 @@ msgid ""
 "Do you also want to delete the settings of Emmie Connector, and move the "
 "pages with its intake form to the trash?"
 msgstr ""
-"Wilt u ook de instellingen van Emmie Connector verwijderen, en de pagina's met "
+"Wil je ook de instellingen van Emmie Connector verwijderen, en de pagina's met "
 "het aanmeldformulier naar de prullenbak verplaatsen?"
 
 #: form-handler.php:70
@@ -193,7 +193,7 @@ msgstr "Plaats"
 
 #: form-handler.php:168
 msgid "Which location are you interested in?"
-msgstr "Voor welke locatie heeft u interesse?"
+msgstr "Voor welke locatie heb je interesse?"
 
 #: form-handler.php:170
 msgid "Select a location"
@@ -246,7 +246,7 @@ msgstr ""
 
 #: form-handler.php:258
 msgid "How did you find us?"
-msgstr "Hoe heeft u ons gevonden?"
+msgstr "Hoe heb je ons gevonden?"
 
 #: form-handler.php:260
 msgid "Select an option"
@@ -283,7 +283,7 @@ msgid ""
 "By checking this box, you agree to the processing of your personal data "
 "according to the <a href=\"%s\" target=\"_blank\">privacy statement</a>"
 msgstr ""
-"Door bovenstaande te selecteren gaat u akkoord met de verwerking van uw "
+"Door bovenstaande te selecteren ga je akkoord met de verwerking van je "
 "persoonsgegevens volgens de <a href=\"%s\" "
 "target=\"_blank\">privacyverklaring</a>"
 
@@ -298,15 +298,15 @@ msgstr ""
 
 #: form-handler.php:394
 msgid "You must agree to the processing of your personal data"
-msgstr "U moet akkoord gaan met de verwerking van uw persoonsgegevens"
+msgstr "Je moet akkoord gaan met de verwerking van je persoonsgegevens"
 
 #: form-handler.php:397
 msgid "First name is required"
-msgstr "Voornaam is verplicht"
+msgstr "Voornaam is vereist"
 
 #: form-handler.php:400
 msgid "Last name is required"
-msgstr "Achternaam is verplicht"
+msgstr "Achternaam is vereist"
 
 #: form-handler.php:405
 msgid "Please enter a valid email address"
@@ -318,7 +318,7 @@ msgstr "Vul een geldig telefoonnummer in"
 
 #: form-handler.php:411
 msgid "Location is required"
-msgstr "Locatie is verplicht"
+msgstr "Locatie is vereist"
 
 #: form-handler.php:421
 msgid "How the visitor found us:"
@@ -330,7 +330,7 @@ msgstr "De spamcontrole is niet uitgevoerd. Laad de pagina opnieuw en probeer he
 
 #: form-handler.php:442
 msgid "We could not confirm that you are not a robot. Please try again."
-msgstr "We konden niet vaststellen dat u een mens bent. Probeer het opnieuw."
+msgstr "We konden niet vaststellen dat je een mens bent. Probeer het opnieuw."
 
 #: form-handler.php:452
 msgid "Please correct the marked fields and submit the form again."
@@ -346,7 +346,7 @@ msgstr "Versturen lukte niet:"
 
 #: form-handler.php:593
 msgid "Thank you! Your information has been submitted."
-msgstr "Bedankt! Uw gegevens zijn verstuurd."
+msgstr "Bedankt! Je gegevens zijn verstuurd."
 
 #: form-handler.php:140
 msgid "The form is temporarily unavailable. Please try again later."
@@ -354,15 +354,15 @@ msgstr "Het formulier is tijdelijk niet beschikbaar. Probeer het later opnieuw."
 
 #: form-handler.php:669
 msgid "One of your documents is too large. Please remove it or attach a smaller file."
-msgstr "Een van uw documenten is te groot. Verwijder het of voeg een kleiner bestand toe."
+msgstr "Een van je documenten is te groot. Verwijder het of voeg een kleiner bestand toe."
 
 #: form-handler.php:595 form-handler.php:675 form-handler.php:681
 msgid "One of your documents could not be uploaded. Please attach it again."
-msgstr "Een van uw documenten kon niet worden geüpload. Voeg het opnieuw toe."
+msgstr "Een van je documenten kon niet worden geüpload. Voeg het opnieuw toe."
 
 #: form-handler.php
 msgid "We will contact you soon. You do not need to fill in the form again."
-msgstr "We nemen snel contact met u op. U hoeft het formulier niet nog een keer in te vullen."
+msgstr "We nemen snel contact met je op. Je hoeft het formulier niet nog een keer in te vullen."
 
 #: form-handler.php
 msgid "Sending…"
@@ -370,7 +370,7 @@ msgstr "Bezig met versturen…"
 
 #: form-handler.php
 msgid "Fields marked * are required."
-msgstr "Velden met een * moet u invullen."
+msgstr "Velden met een * moet je invullen."
 
 #: form-handler.php
 msgid "Address"
@@ -387,3 +387,23 @@ msgstr "Vul het huisnummer in cijfers in."
 #: form-handler.php
 msgid "We cannot find this address. Fill in the street and city yourself."
 msgstr "Dit adres kunnen we niet vinden. Vul de straat en plaats zelf in."
+
+#: admin-settings.php
+msgid "Form of address"
+msgstr "Aanspreekvorm"
+
+#: admin-settings.php
+msgid "As the language of the site"
+msgstr "Zoals de taal van de site"
+
+#: admin-settings.php
+msgid "Informal (je)"
+msgstr "Informeel (je)"
+
+#: admin-settings.php
+msgid "Formal (u)"
+msgstr "Formeel (u)"
+
+#: admin-settings.php
+msgid "Without a choice, the plugin follows the site language: Nederlands (formeel) gives u, the other kinds of Dutch give je."
+msgstr "Zonder keuze volgt de plugin de taal van de site: Nederlands (formeel) geeft u, de andere varianten van het Nederlands geven je."

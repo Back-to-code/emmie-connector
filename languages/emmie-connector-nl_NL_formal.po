@@ -1,0 +1,409 @@
+# Copyright (C) 2026 Emmie B.V.
+# This file is distributed under the same license as the Emmie Connector plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Emmie Connector 1.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Back-to-code/emmie-connector/"
+"issues\n"
+"POT-Creation-Date: 2026-11-09T12:23:10+00:00\n"
+"PO-Revision-Date: 2026-04-10 12:00+0200\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl_NL_formal\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.7\n"
+"X-Domain: emmie-connector\n"
+
+#. Plugin Name of the plugin
+#: emmie-connector.php
+msgid "Emmie Connector"
+msgstr "Emmie Connector"
+
+#. Description of the plugin
+#: emmie-connector.php
+msgid "Connects your website to Emmie: an intake form that adds a new client to your Emmie, and Emmie's booking form for introductory meetings."
+msgstr "Verbindt uw website met Emmie: een aanmeldformulier dat een nieuwe cliënt in uw Emmie zet, en het formulier van Emmie voor kennismakingsgesprekken."
+
+#. Author of the plugin
+#: emmie-connector.php
+msgid "Emmie B.V."
+msgstr "Emmie B.V."
+
+#. Author URI of the plugin
+#: emmie-connector.php
+msgid "https://emmie.nl"
+msgstr "https://emmie.nl"
+
+#: admin-settings.php:40
+msgid "Connection with Emmie"
+msgstr "Verbinding met Emmie"
+
+#: admin-settings.php:47
+msgid "API address"
+msgstr "API-adres"
+
+#: admin-settings.php:55
+msgid "Connection code"
+msgstr "Koppelcode"
+
+#: admin-settings.php:63
+msgid "reCAPTCHA v3 site key"
+msgstr "Sitesleutel (reCAPTCHA v3)"
+
+#: admin-settings.php:71
+msgid "reCAPTCHA v3 secret key"
+msgstr "Geheime sleutel (reCAPTCHA v3)"
+
+#: admin-settings.php:79
+msgid "Look of the forms"
+msgstr "Opmaak van de formulieren"
+
+#: admin-settings.php:88
+msgid "Neutral base style from Emmie"
+msgstr "Neutrale basisopmaak van Emmie"
+
+#: admin-settings.php:89
+msgid "For the intake form and the booking form. Without it, your theme styles both forms entirely. You can override this per form in the shortcode with opmaak=\"basis\" or opmaak=\"geen\"."
+msgstr "Geldt voor het aanmeldformulier en het formulier voor kennismakingsgesprekken. Zonder basisopmaak bepaalt uw thema hoe beide formulieren eruitzien. Per formulier kunt u dit aanpassen in de shortcode met opmaak=\"basis\" of opmaak=\"geen\"."
+
+#: admin-settings.php:130
+msgid "Connect to Emmie"
+msgstr "Verbinden met Emmie"
+
+#: admin-settings.php:132
+msgid "Welcome! Enter the API address and connection code from your Emmie to start using the plugin."
+msgstr "Welkom! Vul het API-adres en de koppelcode uit Emmie in om de plugin te gebruiken."
+
+#: admin-settings.php:133
+msgid "You find both in your Emmie under Settings > Inflow."
+msgstr "U vindt ze in Emmie onder Instellingen > Instroom."
+
+#. translators: %s: the address of the WordPress privacy settings
+#: admin-settings.php:139
+#, php-format
+msgid ""
+"The intake form links to Emmie's privacy statement, because this site has "
+"none. Choose your own privacy statement under <a href=\"%s\">Settings &gt; "
+"Privacy</a>: the personal data from the form are yours."
+msgstr ""
+"Het aanmeldformulier linkt naar de privacyverklaring van Emmie, omdat deze "
+"site er geen heeft. Kies uw eigen privacyverklaring onder <a "
+"href=\"%s\">Instellingen &gt; Privacy</a>: de persoonsgegevens uit het "
+"formulier zijn van uw organisatie."
+
+#: admin-settings.php:149
+msgid "Save and activate"
+msgstr "Opslaan en activeren"
+
+#: admin-settings.php:149
+msgid "Save changes"
+msgstr "Wijzigingen opslaan"
+
+#: admin-settings.php:188
+msgid "API address and connection code are required"
+msgstr "API-adres en koppelcode zijn verplicht"
+
+#. translators: %s: the reason WordPress gives for the failed connection
+#: admin-settings.php:211
+#, php-format
+msgid "Could not connect to Emmie: %s"
+msgstr "Geen verbinding met Emmie: %s"
+
+#: admin-settings.php:226
+msgid "The connection code could not be checked. Check that the API address is correct."
+msgstr "De koppelcode kon niet worden gecontroleerd. Controleer of het API-adres klopt."
+
+#. translators: %d: the HTTP status code Emmie answered with
+#: admin-settings.php:234
+#, php-format
+msgid "Emmie did not accept the check (code %d). Check the connection code, and that the intake form is switched on in Emmie."
+msgstr "Emmie accepteerde de controle niet (code %d). Controleer de koppelcode, en of het aanmeldformulier in Emmie aanstaat."
+
+#: admin-settings.php:242
+msgid "The connection with Emmie works."
+msgstr "De verbinding met Emmie werkt."
+
+#. translators: %s: a link to the page with the intake form
+#: admin-settings.php:303
+#, php-format
+msgid "The connection with Emmie works. The page with the intake form has been created: %s"
+msgstr "De verbinding met Emmie werkt. De pagina met het aanmeldformulier is aangemaakt: %s"
+
+#: booking-form.php:22
+msgid "The booking form is not shown: enter the API address and connection code from Emmie in the plugin settings. Visitors see nothing here."
+msgstr "Het formulier voor kennismakingsgesprekken wordt niet getoond: vul het API-adres en de koppelcode uit Emmie in bij de instellingen van de plugin. Bezoekers zien hier niets."
+
+#: booking-form.php:34 form-handler.php:339
+msgid "Plan an introductory meeting"
+msgstr "Plan een kennismakingsgesprek"
+
+#: emmie-connector.php:54
+msgid "Deactivate"
+msgstr "Deactiveren"
+
+#: emmie-connector.php:68
+msgid ""
+"Do you also want to delete the settings of Emmie Connector, and move the "
+"pages with its intake form to the trash?"
+msgstr ""
+"Wilt u ook de instellingen van Emmie Connector verwijderen, en de pagina's met "
+"het aanmeldformulier naar de prullenbak verplaatsen?"
+
+#: form-handler.php:70
+msgid "The form is not available"
+msgstr "Het formulier is niet beschikbaar"
+
+#: form-handler.php:106
+msgid "First name"
+msgstr "Voornaam"
+
+#: form-handler.php:115
+msgid "Last name"
+msgstr "Achternaam"
+
+#: form-handler.php:124
+msgid "Email address"
+msgstr "E-mailadres"
+
+#: form-handler.php:133
+msgid "Phone number"
+msgstr "Telefoonnummer"
+
+#: form-handler.php:144
+msgid "Street"
+msgstr "Straat"
+
+#: form-handler.php:148
+msgid "House number"
+msgstr "Huisnummer"
+
+#: form-handler.php:152
+msgid "Addition"
+msgstr "Toevoeging"
+
+#: form-handler.php:156
+msgid "Postal code"
+msgstr "Postcode"
+
+#: form-handler.php:160
+msgid "City"
+msgstr "Plaats"
+
+#: form-handler.php:168
+msgid "Which location are you interested in?"
+msgstr "Voor welke locatie heeft u interesse?"
+
+#: form-handler.php:170
+msgid "Select a location"
+msgstr "Selecteer een locatie"
+
+#: form-handler.php:187
+msgid "Income situation"
+msgstr "Inkomenssituatie"
+
+#: form-handler.php:189
+msgid "Select income situation"
+msgstr "Selecteer inkomenssituatie"
+
+#: form-handler.php:203
+msgid "Contact preference"
+msgstr "Contactvoorkeur"
+
+#: form-handler.php:205
+msgid "Select contact preference"
+msgstr "Selecteer contactvoorkeur"
+
+#: form-handler.php:221
+msgid "Add a parent, carer or referrer"
+msgstr "Ouder, verzorger of verwijzer toevoegen"
+
+#: form-handler.php:226
+msgid "Contact first name"
+msgstr "Voornaam contactpersoon"
+
+#: form-handler.php:230
+msgid "Contact last name"
+msgstr "Achternaam contactpersoon"
+
+#: form-handler.php:234
+msgid "Organisation"
+msgstr "Organisatie"
+
+#: form-handler.php:238
+msgid "Contact email"
+msgstr "E-mailadres contactpersoon"
+
+#: form-handler.php:242
+msgid "Contact phone number"
+msgstr "Telefoonnummer contactpersoon"
+
+#: form-handler.php:248
+msgid "The organisation may contact this person before the first meeting"
+msgstr ""
+"De organisatie mag contact opnemen met deze persoon vóór het eerste gesprek"
+
+#: form-handler.php:258
+msgid "How did you find us?"
+msgstr "Hoe heeft u ons gevonden?"
+
+#: form-handler.php:260
+msgid "Select an option"
+msgstr "Selecteer een optie"
+
+#: form-handler.php:269
+msgid "Please specify"
+msgstr "Geef aan"
+
+#: form-handler.php:277
+msgid "Documents"
+msgstr "Documenten"
+
+#: form-handler.php:279
+msgid ""
+"Allowed formats: doc, docx, rtf, xls, xlsx, txt, jpg, jpeg, png, pdf. Max "
+"40MB per file."
+msgstr ""
+"Toegestane formaten: doc, docx, rtf, xls, xlsx, txt, jpg, jpeg, png, pdf. "
+"Maximaal 40MB per bestand."
+
+#: form-handler.php:285
+msgid "Remarks"
+msgstr "Opmerkingen"
+
+#: form-handler.php:294
+msgid "Personal data"
+msgstr "Persoonsgegevens"
+
+#. translators: %s: the address of the privacy statement
+#: form-handler.php:302
+#, php-format
+msgid ""
+"By checking this box, you agree to the processing of your personal data "
+"according to the <a href=\"%s\" target=\"_blank\">privacy statement</a>"
+msgstr ""
+"Door bovenstaande te selecteren gaat u akkoord met de verwerking van uw "
+"persoonsgegevens volgens de <a href=\"%s\" "
+"target=\"_blank\">privacyverklaring</a>"
+
+#: form-handler.php:316 form-handler.php:324
+msgid "Submit"
+msgstr "Verzenden"
+
+#: form-handler.php:360
+msgid "Security check failed. Please reload the page and try again."
+msgstr ""
+"Beveiligingscontrole mislukt. Laad de pagina opnieuw en probeer het nog eens."
+
+#: form-handler.php:394
+msgid "You must agree to the processing of your personal data"
+msgstr "U moet akkoord gaan met de verwerking van uw persoonsgegevens"
+
+#: form-handler.php:397
+msgid "First name is required"
+msgstr "Voornaam is verplicht"
+
+#: form-handler.php:400
+msgid "Last name is required"
+msgstr "Achternaam is verplicht"
+
+#: form-handler.php:405
+msgid "Please enter a valid email address"
+msgstr "Vul een geldig e-mailadres in"
+
+#: form-handler.php:408
+msgid "Please enter a valid phone number"
+msgstr "Vul een geldig telefoonnummer in"
+
+#: form-handler.php:411
+msgid "Location is required"
+msgstr "Locatie is verplicht"
+
+#: form-handler.php:421
+msgid "How the visitor found us:"
+msgstr "Hoe de bezoeker ons vond:"
+
+#: form-handler.php:429
+msgid "The spam check did not run. Please reload the page and try again."
+msgstr "De spamcontrole is niet uitgevoerd. Laad de pagina opnieuw en probeer het nog eens."
+
+#: form-handler.php:442
+msgid "We could not confirm that you are not a robot. Please try again."
+msgstr "We konden niet vaststellen dat u een mens bent. Probeer het opnieuw."
+
+#: form-handler.php:452
+msgid "Please correct the marked fields and submit the form again."
+msgstr "Verbeter de fouten in het formulier en verstuur het opnieuw."
+
+#: form-handler.php:465
+msgid "The form is not set up yet. Please contact the organisation."
+msgstr "Het formulier is nog niet ingesteld. Neem contact op met de organisatie."
+
+#: form-handler.php:584
+msgid "Submission failed:"
+msgstr "Versturen lukte niet:"
+
+#: form-handler.php:593
+msgid "Thank you! Your information has been submitted."
+msgstr "Bedankt! Uw gegevens zijn verstuurd."
+
+#: form-handler.php:140
+msgid "The form is temporarily unavailable. Please try again later."
+msgstr "Het formulier is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+
+#: form-handler.php:669
+msgid "One of your documents is too large. Please remove it or attach a smaller file."
+msgstr "Een van uw documenten is te groot. Verwijder het of voeg een kleiner bestand toe."
+
+#: form-handler.php:595 form-handler.php:675 form-handler.php:681
+msgid "One of your documents could not be uploaded. Please attach it again."
+msgstr "Een van uw documenten kon niet worden geüpload. Voeg het opnieuw toe."
+
+#: form-handler.php
+msgid "We will contact you soon. You do not need to fill in the form again."
+msgstr "We nemen snel contact met u op. U hoeft het formulier niet nog een keer in te vullen."
+
+#: form-handler.php
+msgid "Sending…"
+msgstr "Bezig met versturen…"
+
+#: form-handler.php
+msgid "Fields marked * are required."
+msgstr "Velden met een * moet u invullen."
+
+#: form-handler.php
+msgid "Address"
+msgstr "Adres"
+
+#: form-handler.php
+msgid "Enter a postal code like 1234 AB."
+msgstr "Vul een postcode in zoals 1234 AB."
+
+#: form-handler.php
+msgid "Enter the house number in digits."
+msgstr "Vul het huisnummer in cijfers in."
+
+#: form-handler.php
+msgid "We cannot find this address. Fill in the street and city yourself."
+msgstr "Dit adres kunnen we niet vinden. Vul de straat en plaats zelf in."
+
+#: admin-settings.php
+msgid "Form of address"
+msgstr "Aanspreekvorm"
+
+#: admin-settings.php
+msgid "As the language of the site"
+msgstr "Zoals de taal van de site"
+
+#: admin-settings.php
+msgid "Informal (je)"
+msgstr "Informeel (je)"
+
+#: admin-settings.php
+msgid "Formal (u)"
+msgstr "Formeel (u)"
+
+#: admin-settings.php
+msgid "Without a choice, the plugin follows the site language: Nederlands (formeel) gives u, the other kinds of Dutch give je."
+msgstr "Zonder keuze volgt de plugin de taal van de site: Nederlands (formeel) geeft u, de andere varianten van het Nederlands geven je."

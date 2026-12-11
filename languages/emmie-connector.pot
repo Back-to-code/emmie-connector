@@ -365,3 +365,23 @@ msgstr ""
 #: form-handler.php
 msgid "We cannot find this address. Fill in the street and city yourself."
 msgstr ""
+
+#: admin-settings.php
+msgid "Form of address"
+msgstr ""
+
+#: admin-settings.php
+msgid "As the language of the site"
+msgstr ""
+
+#: admin-settings.php
+msgid "Informal (je)"
+msgstr ""
+
+#: admin-settings.php
+msgid "Formal (u)"
+msgstr ""
+
+#: admin-settings.php
+msgid "Without a choice, the plugin follows the site language: Nederlands (formeel) gives u, the other kinds of Dutch give je."
+msgstr ""

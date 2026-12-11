@@ -49,7 +49,7 @@ docker compose -f docker-compose.test.yml down -v
 | `booking-form.php` | The booking form for introductory meetings |
 | `class-wp2emmie-data-encryption.php` | Encrypts the connection code at rest with the site's own keys |
 | `functions.php` | The Emmie address, logging of failed HTTP calls and the privacy statement link |
-| `languages/` | Source of the Dutch translation, to import on translate.wordpress.org. Not shipped with the plugin |
+| `languages/` | The Dutch translations: `nl_NL` says je, `nl_NL_formal` says u. The plugin ships the `.mo` files and loads the one the setting *Form of address* picks; `composer mo` builds them from the `.po` files, which also go to translate.wordpress.org |
 
 ## License
 

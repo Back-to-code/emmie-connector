@@ -42,3 +42,32 @@ function wp2emmie_privacy_policy_url(): string
 
     return $url !== '' ? $url : 'https://emmie.nl/privacy';
 }
+
+add_action('init', 'wp2emmie_load_dutch_translation');
+
+/**
+ * "je" or "u": what the organisation chose, else what the site language says (Nederlands (formeel) gives u).
+ */
+function wp2emmie_form_of_address(): string
+{
+    $choice = (string) get_option('wp2emmie_form_of_address');
+
+    return \in_array($choice, ['je', 'u'], true) ? $choice : (determine_locale() === 'nl_NL_formal' ? 'u' : 'je');
+}
+
+/**
+ * In Dutch the plugin speaks with the form of address the organisation chose, so it loads its own translation in place
+ * of the language pack from WordPress.org, which follows the site language.
+ */
+function wp2emmie_load_dutch_translation(): void
+{
+    if (!str_starts_with(determine_locale(), 'nl_')) {
+        return;
+    }
+
+    $file = __DIR__ . '/languages/emmie-connector-' . (wp2emmie_form_of_address() === 'u' ? 'nl_NL_formal' : 'nl_NL') . '.mo';
+    if (is_readable($file)) {
+        unload_textdomain('emmie-connector');
+        load_textdomain('emmie-connector', $file);
+    }
+}

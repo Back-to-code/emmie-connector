@@ -13,4 +13,5 @@
 /uploads.ini
 /README.md
 /.wordpress-org
-/languages
+/languages/*.po
+/languages/*.pot

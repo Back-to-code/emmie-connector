@@ -83,6 +83,7 @@ add_action('admin_init', function(): void {
         delete_option('wp2emmie_recaptcha_site_key');
         delete_option('wp2emmie_recaptcha_secret_key');
         delete_option('wp2emmie_booking_base_style');
+        delete_option('wp2emmie_form_of_address');
         delete_option('wp2emmie_token_is_valid');
         delete_option('wp2emmie_form_page_created');
 

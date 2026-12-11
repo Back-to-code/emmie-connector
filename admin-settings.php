@@ -34,6 +34,7 @@ function wp2emmie_settings_init(): void
     register_setting('wp2emmie_settings', 'wp2emmie_recaptcha_site_key', ['sanitize_callback' => 'sanitize_text_field']);
     register_setting('wp2emmie_settings', 'wp2emmie_recaptcha_secret_key', ['sanitize_callback' => 'sanitize_text_field']);
     register_setting('wp2emmie_settings', 'wp2emmie_booking_base_style', ['sanitize_callback' => static fn($value): bool => (bool) $value, 'default' => false]);
+    register_setting('wp2emmie_settings', 'wp2emmie_form_of_address', ['sanitize_callback' => static fn($value): string => \in_array($value, ['je', 'u'], true) ? $value : '', 'default' => '']);
 
     add_settings_section(
         'wp2emmie_section_main',
@@ -81,6 +82,26 @@ function wp2emmie_settings_init(): void
         'wp2emmie_settings',
         'wp2emmie_section_main',
     );
+
+    add_settings_field(
+        'wp2emmie_form_of_address',
+        __('Form of address', 'emmie-connector'),
+        'wp2emmie_form_of_address_render',
+        'wp2emmie_settings',
+        'wp2emmie_section_main',
+        ['label_for' => 'wp2emmie_form_of_address'],
+    );
+}
+
+function wp2emmie_form_of_address_render(): void
+{
+    $current = (string) get_option('wp2emmie_form_of_address');
+    echo '<select id="wp2emmie_form_of_address" name="wp2emmie_form_of_address">';
+    foreach (['' => __('As the language of the site', 'emmie-connector'), 'je' => __('Informal (je)', 'emmie-connector'), 'u' => __('Formal (u)', 'emmie-connector')] as $choice => $label) {
+        echo '<option value="' . esc_attr($choice) . '"' . selected($current, $choice, false) . '>' . esc_html($label) . '</option>';
+    }
+    echo '</select>';
+    echo '<p class="description">' . esc_html__('Without a choice, the plugin follows the site language: Nederlands (formeel) gives u, the other kinds of Dutch give je.', 'emmie-connector') . '</p>';
 }
 
 function wp2emmie_booking_base_style_render(): void
