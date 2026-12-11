@@ -65,3 +65,237 @@
     opacity: 0.6;
     cursor: progress;
 }
+
+/*
+ * The address block. Postal code, house number and addition share a row at every width, as on a web shop; street
+ * and city sit side by side once the form is wide enough. The sizes follow the form's own width, so a narrow sidebar
+ * column gets the phone layout. The theme still styles the fields themselves.
+ */
+#emmie-form {
+    container-type: inline-size;
+}
+
+#emmie-form .wp2emmie-address {
+    max-width: 36rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+#emmie-form .wp2emmie-address legend {
+    padding: 0;
+    margin-bottom: 0.5em;
+}
+
+#emmie-form .wp2emmie-address-row {
+    display: grid;
+    gap: 0 0.75em;
+}
+
+/* On a phone the postal code takes its own row, with house number and addition side by side below it. */
+#emmie-form .wp2emmie-address-lookup {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+#emmie-form .wp2emmie-address-zipcode {
+    grid-column: 1 / -1;
+}
+
+#emmie-form .wp2emmie-address-place {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 30rem) {
+    #emmie-form .wp2emmie-address-lookup {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    #emmie-form .wp2emmie-address-zipcode {
+        grid-column: auto;
+    }
+
+    #emmie-form .wp2emmie-address-place {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+}
+
+#emmie-form .wp2emmie-address p {
+    margin: 0 0 0.75em;
+}
+
+#emmie-form .wp2emmie-address label {
+    display: block;
+}
+
+#emmie-form .wp2emmie-address input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#emmie-form .wp2emmie-address .wp2emmie-error-text:empty,
+#emmie-form .wp2emmie-address-status:empty {
+    display: none;
+}
+
+#emmie-form .wp2emmie-address .wp2emmie-error-text {
+    margin: -0.25em 0 0.75em;
+}
+
+#emmie-form .wp2emmie-address-status {
+    display: block;
+    margin: -0.25em 0 0.75em;
+    font-size: 0.875em;
+}
+
+/* While the address is looked up, street and city show they may still change. */
+#emmie-form .wp2emmie-address[aria-busy='true'] .wp2emmie-address-place input {
+    opacity: 0.55;
+    transition: opacity 0.15s;
+}
+
+#emmie-form .wp2emmie-required-note {
+    font-size: 0.875em;
+}
+
+/*
+ * Emmie's neutral base style, the same one the booking form takes with data-opmaak="basis" (EMMIE-2738): font and
+ * colour come from the site, the fields get one quiet shape, and --wp2emmie-accent sets the one colour of its own.
+ * Everything hangs under the attribute, so a more specific rule of the site wins.
+ */
+#emmie-form[data-opmaak='basis'] {
+    --wp2emmie-accent: #2f5d50;
+    --wp2emmie-control: #767676;
+    --wp2emmie-danger: #b42318;
+    max-width: 40rem;
+    line-height: 1.5;
+}
+
+#emmie-form[data-opmaak='basis'] > br,
+#emmie-form[data-opmaak='basis'] p > label + br,
+#emmie-form[data-opmaak='basis'] .wp2emmie-referral-other > br {
+    display: none;
+}
+
+#emmie-form[data-opmaak='basis'] p,
+#emmie-form[data-opmaak='basis'] .wp2emmie-section,
+#emmie-form[data-opmaak='basis'] fieldset {
+    margin: 0 0 1.25rem;
+}
+
+#emmie-form[data-opmaak='basis'] .wp2emmie-address p {
+    margin-bottom: 1rem;
+}
+
+#emmie-form[data-opmaak='basis'] label,
+#emmie-form[data-opmaak='basis'] legend {
+    font-weight: 600;
+}
+
+/* The box sits left of its text, and the text, link included, wraps as one paragraph beside it. */
+#emmie-form[data-opmaak='basis'] label:has(> input[type='checkbox']) {
+    display: block;
+    position: relative;
+    padding-left: 1.75rem;
+    font-weight: 400;
+}
+
+#emmie-form[data-opmaak='basis'] input[type='checkbox'] {
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    accent-color: var(--wp2emmie-accent);
+}
+
+#emmie-form[data-opmaak='basis'] fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+#emmie-form[data-opmaak='basis'] legend {
+    padding: 0;
+}
+
+#emmie-form[data-opmaak='basis'] .wp2emmie-address {
+    max-width: none;
+}
+
+#emmie-form[data-opmaak='basis'] input:not([type='checkbox']):not([type='file']),
+#emmie-form[data-opmaak='basis'] select,
+#emmie-form[data-opmaak='basis'] textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 0.4rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--wp2emmie-control);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+    box-shadow: none;
+}
+
+#emmie-form[data-opmaak='basis'] input[type='file'] {
+    display: block;
+    max-width: 100%;
+    margin: 0.4rem 0;
+    font: inherit;
+    font-weight: 400;
+}
+
+#emmie-form[data-opmaak='basis'] :focus-visible {
+    outline: 2px solid var(--wp2emmie-accent);
+    outline-offset: 2px;
+}
+
+#emmie-form[data-opmaak='basis'] .wp2emmie-field-error {
+    border-color: var(--wp2emmie-danger);
+}
+
+#emmie-form[data-opmaak='basis'] .wp2emmie-error-text,
+#emmie-form[data-opmaak='basis'] label.required::after,
+#emmie-form[data-opmaak='basis'] legend.required::after {
+    color: var(--wp2emmie-danger);
+}
+
+#emmie-form[data-opmaak='basis'] .wp2emmie-error-text {
+    font-size: 0.875rem;
+}
+
+#emmie-form[data-opmaak='basis'] label.required::after,
+#emmie-form[data-opmaak='basis'] legend.required::after {
+    margin-left: 0.15em;
+}
+
+#emmie-form[data-opmaak='basis'] .wp2emmie-contact-fields {
+    margin-top: 0.75rem;
+    padding: 1rem 1rem 0;
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 0.75rem;
+}
+
+#emmie-form[data-opmaak='basis'] small,
+#emmie-form[data-opmaak='basis'] .wp2emmie-required-note {
+    display: block;
+    font-size: 0.875rem;
+    opacity: 0.75;
+}
+
+#emmie-form[data-opmaak='basis'] button[type='submit'] {
+    appearance: none;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--wp2emmie-accent);
+    border-radius: 0.5rem;
+    background: var(--wp2emmie-accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}

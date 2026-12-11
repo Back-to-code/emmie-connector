@@ -150,7 +150,36 @@ function wp2emmie_get_intake_options(): ?array
     return $options;
 }
 
-function wp2emmie_render_form(): string
+/**
+ * Whether the intake form takes Emmie's neutral base style: the plugin setting it shares with the booking form, unless
+ * the shortcode says opmaak="basis" or opmaak="geen". Without it the theme styles the fields; the form only lays out
+ * the address and shows its errors.
+ *
+ * @param array<string, string>|string $atts
+ */
+function wp2emmie_form_base_style(array|string $atts): bool
+{
+    $atts = shortcode_atts(['opmaak' => ''], $atts, 'wp2emmie_form');
+
+    return $atts['opmaak'] === '' ? (bool) get_option('wp2emmie_booking_base_style') : $atts['opmaak'] === 'basis';
+}
+
+/**
+ * A Dutch postal code as Emmie shows it ("1234 AB"), however the visitor typed it, or null when it cannot be one.
+ */
+function wp2emmie_normalize_zipcode(string $zipcode): ?string
+{
+    if (preg_match('/^\s*([1-9][0-9]{3})\s*([a-zA-Z]{2})\s*$/', $zipcode, $parts) !== 1) {
+        return null;
+    }
+
+    return $parts[1] . ' ' . strtoupper($parts[2]);
+}
+
+/**
+ * @param array<string, string>|string $atts
+ */
+function wp2emmie_render_form(array|string $atts = []): string
 {
     $site_key = (string) get_option('wp2emmie_recaptcha_site_key');
     $token_valid = get_option('wp2emmie_token_is_valid');
@@ -212,13 +241,14 @@ function wp2emmie_render_form(): string
         echo '</div>';
     }
     ?>
-    <form method="post" id="emmie-form" action="#wp2emmie-result" enctype="multipart/form-data">
+    <form method="post" id="emmie-form" action="#wp2emmie-result" enctype="multipart/form-data"<?php echo wp2emmie_form_base_style($atts) ? ' data-opmaak="basis"' : ''; ?>>
         <?php wp_nonce_field('emmie_form_action', 'emmie_form_nonce'); ?>
 
-        <!-- Required fields -->
+        <p class="wp2emmie-required-note"><?php esc_html_e('Fields marked * are required.', 'emmie-connector'); ?></p>
+
         <p>
             <label for="client_first_name" class="required"><?php esc_html_e('First name', 'emmie-connector'); ?></label><br>
-            <input type="text" name="client_first_name" class="<?php echo esc_attr($error_class('client_first_name')); ?>" value="<?php echo esc_attr($value('client_first_name')); ?>" required>
+            <input type="text" id="client_first_name" name="client_first_name" autocomplete="given-name" class="<?php echo esc_attr($error_class('client_first_name')); ?>" value="<?php echo esc_attr($value('client_first_name')); ?>" required>
             <?php if (isset($errors['client_first_name'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['client_first_name']); ?></span>
             <?php } ?>
@@ -227,7 +257,7 @@ function wp2emmie_render_form(): string
 
         <p>
             <label for="client_last_name" class="required"><?php esc_html_e('Last name', 'emmie-connector'); ?></label><br>
-            <input type="text" name="client_last_name" class="<?php echo esc_attr($error_class('client_last_name')); ?>" value="<?php echo esc_attr($value('client_last_name')); ?>" required>
+            <input type="text" id="client_last_name" name="client_last_name" autocomplete="family-name" class="<?php echo esc_attr($error_class('client_last_name')); ?>" value="<?php echo esc_attr($value('client_last_name')); ?>" required>
             <?php if (isset($errors['client_last_name'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['client_last_name']); ?></span>
             <?php } ?>
@@ -236,7 +266,7 @@ function wp2emmie_render_form(): string
 
         <p>
             <label for="client_email" class="required"><?php esc_html_e('Email address', 'emmie-connector'); ?></label><br>
-            <input type="email" name="client_email" class="<?php echo esc_attr($error_class('client_email')); ?>" value="<?php echo esc_attr($value('client_email')); ?>" required>
+            <input type="email" id="client_email" name="client_email" autocomplete="email" class="<?php echo esc_attr($error_class('client_email')); ?>" value="<?php echo esc_attr($value('client_email')); ?>" required>
             <?php if (isset($errors['client_email'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['client_email']); ?></span>
             <?php } ?>
@@ -245,42 +275,50 @@ function wp2emmie_render_form(): string
 
         <p>
             <label for="client_phone_number" class="required"><?php esc_html_e('Phone number', 'emmie-connector'); ?></label><br>
-            <input type="text" name="client_phone_number" class="<?php echo esc_attr($error_class('client_phone_number')); ?>" value="<?php echo esc_attr($value('client_phone_number')); ?>">
+            <input type="tel" id="client_phone_number" name="client_phone_number" autocomplete="tel" class="<?php echo esc_attr($error_class('client_phone_number')); ?>" value="<?php echo esc_attr($value('client_phone_number')); ?>" required>
             <?php if (isset($errors['client_phone_number'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['client_phone_number']); ?></span>
             <?php } ?>
         </p>
         <br>
 
-        <!-- Address fields -->
-        <div class="wp2emmie-section">
-            <p>
-                <label for="client_street"><?php esc_html_e('Street', 'emmie-connector'); ?></label><br>
-                <input type="text" name="client_street" value="<?php echo esc_attr($value('client_street')); ?>">
-            </p>
-            <p>
-                <label for="client_number"><?php esc_html_e('House number', 'emmie-connector'); ?></label><br>
-                <input type="number" name="client_number" value="<?php echo esc_attr($value('client_number')); ?>">
-            </p>
-            <p>
-                <label for="client_number_addition"><?php esc_html_e('Addition', 'emmie-connector'); ?></label><br>
-                <input type="text" name="client_number_addition" value="<?php echo esc_attr($value('client_number_addition')); ?>">
-            </p>
-            <p>
-                <label for="client_zipcode"><?php esc_html_e('Postal code', 'emmie-connector'); ?></label><br>
-                <input type="text" name="client_zipcode" value="<?php echo esc_attr($value('client_zipcode')); ?>">
-            </p>
-            <p>
-                <label for="client_city"><?php esc_html_e('City', 'emmie-connector'); ?></label><br>
-                <input type="text" name="client_city" value="<?php echo esc_attr($value('client_city')); ?>">
-            </p>
-        </div>
+        <!-- Address: postal code and house number first; street and city fill in from them (assets/js/form.js) -->
+        <fieldset class="wp2emmie-address" id="wp2emmie-address">
+            <legend><?php esc_html_e('Address', 'emmie-connector'); ?></legend>
+            <div class="wp2emmie-address-row wp2emmie-address-lookup">
+                <p class="wp2emmie-address-zipcode">
+                    <label for="client_zipcode"><?php esc_html_e('Postal code', 'emmie-connector'); ?></label>
+                    <input type="text" id="client_zipcode" name="client_zipcode" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="7" aria-describedby="wp2emmie-address-error" class="<?php echo esc_attr($error_class('client_zipcode')); ?>" value="<?php echo esc_attr($value('client_zipcode')); ?>" data-invalid-message="<?php esc_attr_e('Enter a postal code like 1234 AB.', 'emmie-connector'); ?>">
+                </p>
+                <p class="wp2emmie-address-number">
+                    <label for="client_number"><?php esc_html_e('House number', 'emmie-connector'); ?></label>
+                    <input type="text" id="client_number" name="client_number" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="wp2emmie-address-error" class="<?php echo esc_attr($error_class('client_number')); ?>" value="<?php echo esc_attr($value('client_number')); ?>">
+                </p>
+                <p class="wp2emmie-address-addition">
+                    <label for="client_number_addition"><?php esc_html_e('Addition', 'emmie-connector'); ?></label>
+                    <input type="text" id="client_number_addition" name="client_number_addition" autocomplete="off" maxlength="10" value="<?php echo esc_attr($value('client_number_addition')); ?>">
+                </p>
+            </div>
+            <span class="wp2emmie-error-text" id="wp2emmie-address-error" aria-live="polite"><?php echo esc_html((string) ($errors['client_zipcode'] ?? $errors['client_number'] ?? '')); ?></span>
+            <div class="wp2emmie-address-row wp2emmie-address-place">
+                <p class="wp2emmie-address-street">
+                    <label for="client_street"><?php esc_html_e('Street', 'emmie-connector'); ?></label>
+                    <input type="text" id="client_street" name="client_street" autocomplete="address-line1" value="<?php echo esc_attr($value('client_street')); ?>">
+                </p>
+                <p class="wp2emmie-address-city">
+                    <label for="client_city"><?php esc_html_e('City', 'emmie-connector'); ?></label>
+                    <input type="text" id="client_city" name="client_city" autocomplete="address-level2" value="<?php echo esc_attr($value('client_city')); ?>">
+                </p>
+            </div>
+            <span class="wp2emmie-address-status" id="wp2emmie-address-status" aria-live="polite" data-not-found="<?php esc_attr_e('We cannot find this address. Fill in the street and city yourself.', 'emmie-connector'); ?>"></span>
+        </fieldset>
+        <br>
 
         <!-- Location dropdown -->
         <?php if (!empty($options['locations'])) { ?>
         <p>
             <label for="client_location_id" class="required"><?php esc_html_e('Which location are you interested in?', 'emmie-connector'); ?></label><br>
-            <select name="client_location_id" required class="<?php echo esc_attr($error_class('client_location_id')); ?>">
+            <select id="client_location_id" name="client_location_id" required class="<?php echo esc_attr($error_class('client_location_id')); ?>">
                 <option value=""><?php esc_html_e('Select a location', 'emmie-connector'); ?></option>
                 <?php foreach ($options['locations'] as $location) { ?>
                     <option value="<?php echo esc_attr((string) $location['id']); ?>" <?php selected($value('client_location_id'), (string) $location['id']); ?>>
@@ -299,7 +337,7 @@ function wp2emmie_render_form(): string
         <?php if (!empty($options['income_situations'])) { ?>
         <p>
             <label for="client_income_situation"><?php esc_html_e('Income situation', 'emmie-connector'); ?></label><br>
-            <select name="client_income_situation">
+            <select id="client_income_situation" name="client_income_situation">
                 <option value=""><?php esc_html_e('Select income situation', 'emmie-connector'); ?></option>
                 <?php foreach ($options['income_situations'] as $situation) { ?>
                     <option value="<?php echo esc_attr((string) $situation['id']); ?>" <?php selected($value('client_income_situation'), (string) $situation['id']); ?>>
@@ -315,7 +353,7 @@ function wp2emmie_render_form(): string
         <?php if (!empty($options['contact_preferences'])) { ?>
         <p>
             <label for="client_contact_preference_id"><?php esc_html_e('Contact preference', 'emmie-connector'); ?></label><br>
-            <select name="client_contact_preference_id">
+            <select id="client_contact_preference_id" name="client_contact_preference_id">
                 <option value=""><?php esc_html_e('Select contact preference', 'emmie-connector'); ?></option>
                 <?php foreach ($options['contact_preferences'] as $preference) { ?>
                     <option value="<?php echo esc_attr((string) $preference['id']); ?>" <?php selected($value('client_contact_preference_id'), (string) $preference['id']); ?>>
@@ -338,23 +376,23 @@ function wp2emmie_render_form(): string
             <div class="wp2emmie-contact-fields" id="wp2emmie-contact-fields">
                 <p>
                     <label for="contact_first_name"><?php esc_html_e('Contact first name', 'emmie-connector'); ?></label><br>
-                    <input type="text" name="contact_first_name" value="<?php echo esc_attr($value('contact_first_name')); ?>">
+                    <input type="text" id="contact_first_name" name="contact_first_name" autocomplete="off" value="<?php echo esc_attr($value('contact_first_name')); ?>">
                 </p>
                 <p>
                     <label for="contact_last_name"><?php esc_html_e('Contact last name', 'emmie-connector'); ?></label><br>
-                    <input type="text" name="contact_last_name" value="<?php echo esc_attr($value('contact_last_name')); ?>">
+                    <input type="text" id="contact_last_name" name="contact_last_name" autocomplete="off" value="<?php echo esc_attr($value('contact_last_name')); ?>">
                 </p>
                 <p>
                     <label for="contact_organisation"><?php esc_html_e('Organisation', 'emmie-connector'); ?></label><br>
-                    <input type="text" name="contact_organisation" value="<?php echo esc_attr($value('contact_organisation')); ?>">
+                    <input type="text" id="contact_organisation" name="contact_organisation" autocomplete="off" value="<?php echo esc_attr($value('contact_organisation')); ?>">
                 </p>
                 <p>
                     <label for="contact_email"><?php esc_html_e('Contact email', 'emmie-connector'); ?></label><br>
-                    <input type="email" name="contact_email" value="<?php echo esc_attr($value('contact_email')); ?>">
+                    <input type="email" id="contact_email" name="contact_email" autocomplete="off" value="<?php echo esc_attr($value('contact_email')); ?>">
                 </p>
                 <p>
                     <label for="contact_phone_number"><?php esc_html_e('Contact phone number', 'emmie-connector'); ?></label><br>
-                    <input type="text" name="contact_phone_number" value="<?php echo esc_attr($value('contact_phone_number')); ?>">
+                    <input type="tel" id="contact_phone_number" name="contact_phone_number" autocomplete="off" value="<?php echo esc_attr($value('contact_phone_number')); ?>">
                 </p>
                 <p>
                     <label>
@@ -370,7 +408,7 @@ function wp2emmie_render_form(): string
         <?php if (!empty($options['referral_sources'])) { ?>
         <p>
             <label for="client_referral_source"><?php esc_html_e('How did you find us?', 'emmie-connector'); ?></label><br>
-            <select name="client_referral_source" id="wp2emmie-referral-source">
+            <select name="client_referral_source" id="client_referral_source">
                 <option value=""><?php esc_html_e('Select an option', 'emmie-connector'); ?></option>
                 <?php foreach ($options['referral_sources'] as $source) { ?>
                     <option value="<?php echo esc_attr((string) $source['name']); ?>" <?php selected($value('client_referral_source'), (string) $source['name']); ?>>
@@ -389,7 +427,7 @@ function wp2emmie_render_form(): string
         <!-- File upload -->
         <p>
             <label for="documents"><?php esc_html_e('Documents', 'emmie-connector'); ?></label><br>
-            <input type="file" name="documents[]" multiple accept=".doc,.docx,.rtf,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.pdf" class="<?php echo esc_attr($error_class('documents')); ?>">
+            <input type="file" id="documents" name="documents[]" multiple accept=".doc,.docx,.rtf,.xls,.xlsx,.txt,.jpg,.jpeg,.png,.pdf" class="<?php echo esc_attr($error_class('documents')); ?>">
             <small><?php esc_html_e('Allowed formats: doc, docx, rtf, xls, xlsx, txt, jpg, jpeg, png, pdf. Max 40MB per file.', 'emmie-connector'); ?></small>
             <?php if (isset($errors['documents'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['documents']); ?></span>
@@ -400,7 +438,7 @@ function wp2emmie_render_form(): string
         <!-- Comment -->
         <p>
             <label for="client_comment"><?php esc_html_e('Remarks', 'emmie-connector'); ?></label><br>
-            <textarea name="client_comment" rows="4" cols="50" class="<?php echo esc_attr($error_class('client_comment')); ?>"><?php echo esc_textarea($value('client_comment')); ?></textarea>
+            <textarea id="client_comment" name="client_comment" rows="4" cols="50" class="<?php echo esc_attr($error_class('client_comment')); ?>"><?php echo esc_textarea($value('client_comment')); ?></textarea>
             <?php if (isset($errors['client_comment'])) { ?>
                 <span class="wp2emmie-error-text"><?php echo esc_html((string) $errors['client_comment']); ?></span>
             <?php } ?>
@@ -515,6 +553,23 @@ function wp2emmie_process_form(): array
     if ($values['client_phone_number'] === '') {
         $errors['client_phone_number'] = __('Please enter a valid phone number', 'emmie-connector');
     }
+    if ($values['client_zipcode'] !== '') {
+        $zipcode = wp2emmie_normalize_zipcode($values['client_zipcode']);
+        if ($zipcode === null) {
+            $errors['client_zipcode'] = __('Enter a postal code like 1234 AB.', 'emmie-connector');
+        } else {
+            $values['client_zipcode'] = $zipcode;
+        }
+    }
+    // Emmie takes the house number as a whole number. "31a" or "31-2" typed in one field splits into number and addition.
+    if ($values['client_number'] !== '' && !ctype_digit($values['client_number'])) {
+        if (preg_match('/^\s*([1-9][0-9]*)\s*-?\s*(\S.*)$/', $values['client_number'], $parts) === 1 && $values['client_number_addition'] === '') {
+            $values['client_number'] = $parts[1];
+            $values['client_number_addition'] = $parts[2];
+        } else {
+            $errors['client_number'] = __('Enter the house number in digits.', 'emmie-connector');
+        }
+    }
     if ($values['client_location_id'] === '') {
         $errors['client_location_id'] = __('Location is required', 'emmie-connector');
     }
@@ -612,6 +667,10 @@ function wp2emmie_process_form(): array
         if ($values[$name] !== '') {
             $fields[$field] = $values[$name];
         }
+    }
+    // Emmie keeps a postal code without the space the form shows.
+    if (isset($fields['zipcode'])) {
+        $fields['zipcode'] = str_replace(' ', '', $fields['zipcode']);
     }
 
     // Contact person fields

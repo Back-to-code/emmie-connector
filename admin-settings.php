@@ -76,7 +76,7 @@ function wp2emmie_settings_init(): void
 
     add_settings_field(
         'wp2emmie_booking_base_style',
-        __('Booking form', 'emmie-connector'),
+        __('Look of the forms', 'emmie-connector'),
         'wp2emmie_booking_base_style_render',
         'wp2emmie_settings',
         'wp2emmie_section_main',
@@ -86,7 +86,7 @@ function wp2emmie_settings_init(): void
 function wp2emmie_booking_base_style_render(): void
 {
     echo "<label><input type='checkbox' name='wp2emmie_booking_base_style' value='1' " . checked((bool) get_option('wp2emmie_booking_base_style'), true, false) . '> ' . esc_html__('Neutral base style from Emmie', 'emmie-connector') . '</label>';
-    echo '<p class="description">' . esc_html__('Without it, your theme styles the booking form of [emmie_kennismaking] entirely. You can override this per page in the shortcode with opmaak="basis" or opmaak="geen".', 'emmie-connector') . '</p>';
+    echo '<p class="description">' . esc_html__('For the intake form and the booking form. Without it, your theme styles both forms entirely. You can override this per form in the shortcode with opmaak="basis" or opmaak="geen".', 'emmie-connector') . '</p>';
 }
 
 function wp2emmie_api_url_render(): void

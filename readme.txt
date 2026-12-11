@@ -42,7 +42,9 @@ To use reCAPTCHA, create reCAPTCHA v3 keys in the Google reCAPTCHA admin console
 = Which shortcodes are there? =
 
 * `[wp2emmie_form]` shows the intake form.
-* `[emmie_kennismaking]` shows the booking form for introductory meetings. Add `opmaak="basis"` for Emmie's neutral base style or `opmaak="geen"` for your theme's style only; without it, the setting on the settings page decides.
+* `[emmie_kennismaking]` shows the booking form for introductory meetings.
+
+In both shortcodes, add `opmaak="basis"` for Emmie's neutral base style or `opmaak="geen"` for your theme's style only; without it, the setting on the settings page decides.
 
 = Why does the form not show? =
 

@@ -55,7 +55,7 @@ msgid "reCAPTCHA v3 secret key"
 msgstr ""
 
 #: admin-settings.php:79
-msgid "Booking form"
+msgid "Look of the forms"
 msgstr ""
 
 #: admin-settings.php:88
@@ -63,7 +63,7 @@ msgid "Neutral base style from Emmie"
 msgstr ""
 
 #: admin-settings.php:89
-msgid "Without it, your theme styles the booking form of [emmie_kennismaking] entirely. You can override this per page in the shortcode with opmaak=\"basis\" or opmaak=\"geen\"."
+msgid "For the intake form and the booking form. Without it, your theme styles both forms entirely. You can override this per form in the shortcode with opmaak=\"basis\" or opmaak=\"geen\"."
 msgstr ""
 
 #: admin-settings.php:130
@@ -344,4 +344,24 @@ msgstr ""
 
 #: form-handler.php
 msgid "Sending…"
+msgstr ""
+
+#: form-handler.php
+msgid "Fields marked * are required."
+msgstr ""
+
+#: form-handler.php
+msgid "Address"
+msgstr ""
+
+#: form-handler.php
+msgid "Enter a postal code like 1234 AB."
+msgstr ""
+
+#: form-handler.php
+msgid "Enter the house number in digits."
+msgstr ""
+
+#: form-handler.php
+msgid "We cannot find this address. Fill in the street and city yourself."
 msgstr ""

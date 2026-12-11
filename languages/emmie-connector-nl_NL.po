@@ -57,16 +57,16 @@ msgid "reCAPTCHA v3 secret key"
 msgstr "Geheime sleutel (reCAPTCHA v3)"
 
 #: admin-settings.php:79
-msgid "Booking form"
-msgstr "Formulier voor kennismakingsgesprekken"
+msgid "Look of the forms"
+msgstr "Opmaak van de formulieren"
 
 #: admin-settings.php:88
 msgid "Neutral base style from Emmie"
 msgstr "Neutrale basisopmaak van Emmie"
 
 #: admin-settings.php:89
-msgid "Without it, your theme styles the booking form of [emmie_kennismaking] entirely. You can override this per page in the shortcode with opmaak=\"basis\" or opmaak=\"geen\"."
-msgstr "Zonder basisopmaak bepaalt uw thema hoe het formulier voor kennismakingsgesprekken van [emmie_kennismaking] eruitziet. Per pagina kunt u dit aanpassen in de shortcode met opmaak=\"basis\" of opmaak=\"geen\"."
+msgid "For the intake form and the booking form. Without it, your theme styles both forms entirely. You can override this per form in the shortcode with opmaak=\"basis\" or opmaak=\"geen\"."
+msgstr "Geldt voor het aanmeldformulier en het formulier voor kennismakingsgesprekken. Zonder basisopmaak bepaalt uw thema hoe beide formulieren eruitzien. Per formulier kunt u dit aanpassen in de shortcode met opmaak=\"basis\" of opmaak=\"geen\"."
 
 #: admin-settings.php:130
 msgid "Connect to Emmie"
@@ -367,3 +367,23 @@ msgstr "We nemen snel contact met u op. U hoeft het formulier niet nog een keer 
 #: form-handler.php
 msgid "Sending…"
 msgstr "Bezig met versturen…"
+
+#: form-handler.php
+msgid "Fields marked * are required."
+msgstr "Velden met een * moet u invullen."
+
+#: form-handler.php
+msgid "Address"
+msgstr "Adres"
+
+#: form-handler.php
+msgid "Enter a postal code like 1234 AB."
+msgstr "Vul een postcode in zoals 1234 AB."
+
+#: form-handler.php
+msgid "Enter the house number in digits."
+msgstr "Vul het huisnummer in cijfers in."
+
+#: form-handler.php
+msgid "We cannot find this address. Fill in the street and city yourself."
+msgstr "Dit adres kunnen we niet vinden. Vul de straat en plaats zelf in."
