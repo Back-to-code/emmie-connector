@@ -67,6 +67,7 @@ In the WordPress database. When PHP has the OpenSSL extension, as nearly every h
 == Screenshots ==
 
 1. The settings page. Paste the API address and connection code from your Emmie; the plugin checks the code right away.
+2. The introduction form from Emmie on a page with `[wp2emmie_form]` or `[emmie_kennismaking]`, here with the neutral base style.
 
 == External services ==
 
