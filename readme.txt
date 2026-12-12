@@ -88,6 +88,8 @@ Emmie is provided by Emmie B.V.: [terms of use](https://emmie.nl/algemene-voorwa
 * The plugin has no intake form of its own any more. `[wp2emmie_form]` and `[emmie_kennismaking]` both show Emmie's introduction form, which asks what your organisation chose under Instroom in Emmie. Pages that carry `[wp2emmie_form]`, such as `/kennismaken`, keep working.
 * reCAPTCHA is gone, with its keys on the settings page. The plugin removes the stored keys when it updates.
 * Linking the plugin no longer needs a switch in Emmie: the API address and the connection code are enough.
+* Did the form not show because Emmie refused the check? Save the settings once after updating: the plugin checks the connection code again.
+* Deleting the settings on deactivation now moves pages with `[emmie_kennismaking]` to the trash too, not only pages with `[wp2emmie_form]`.
 * For sites with their own CSS: `#emmie-form` and the `wp2emmie-` classes are gone. The form is `.emmie-kennismaking`, a field `.emmie-kennismaking__field` with `__label` and `__input`, a message at a field `.emmie-kennismaking__error`, and the message after sending `.emmie-kennismaking__confirmation`. `.wp2emmie-notice` stays, for administrators.
 
 = 1.6.1 =
