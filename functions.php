@@ -33,7 +33,7 @@ function wp2emmie_emmie_origin(): string
 }
 
 /**
- * The intake's personal data belong to the organisation, so the form links to the site's own privacy statement
+ * The personal data from the form belong to the organisation, so the form links to the site's own privacy statement
  * (Settings > Privacy); Emmie's, which explains its role as processor, only while the site has none.
  */
 function wp2emmie_privacy_policy_url(): string

@@ -1,6 +1,6 @@
 {
     "name": "back-to-code/emmie-connector",
-    "description": "Connects a WordPress site to Emmie: an intake form that adds a new client, and Emmie's booking form for introductory meetings.",
+    "description": "Connects a WordPress site to Emmie and shows Emmie's introduction form on its pages.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "homepage": "https://emmie.nl",

@@ -1,8 +1,8 @@
 <?php
 /*
  * Plugin Name:       Emmie Connector
- * Description:       Connects your website to Emmie: an intake form that adds a new client to your Emmie, and Emmie's booking form for introductory meetings.
- * Version:           1.6.1
+ * Description:       Connects your website to Emmie and shows Emmie's introduction form on your pages.
+ * Version:           2.0.0
  * Requires at least: 6.3
  * Requires PHP:      8.0
  * Author:            Emmie B.V.
@@ -14,12 +14,11 @@
 
 \defined('ABSPATH') || exit;
 
-\define('WP2EMMIE_VERSION', '1.6.1');
+\define('WP2EMMIE_VERSION', '2.0.0');
 \define('WP2EMMIE_PLUGIN_FILE', __FILE__);
 
 require_once plugin_dir_path(__FILE__) . 'functions.php';
 require_once plugin_dir_path(__FILE__) . 'admin-settings.php';
-require_once plugin_dir_path(__FILE__) . 'form-handler.php';
 require_once plugin_dir_path(__FILE__) . 'booking-form.php';
 require_once plugin_dir_path(__FILE__) . 'class-wp2emmie-data-encryption.php';
 
@@ -29,6 +28,24 @@ function wp2emmie_activate_plugin(): void
 {
     // Set an option to track first-time setup
     add_option('wp2emmie_do_activation_redirect', true);
+}
+
+add_action('plugins_loaded', 'wp2emmie_upgrade');
+
+/**
+ * Removes what the plugin's own intake form left behind once the site runs 2.0.0 or later: that form gave way to Emmie's
+ * introduction form (EMMIE-4275).
+ */
+function wp2emmie_upgrade(): void
+{
+    if (version_compare((string) get_option('wp2emmie_version', '0'), '2.0.0', '>=')) {
+        return;
+    }
+
+    delete_option('wp2emmie_recaptcha_site_key');
+    delete_option('wp2emmie_recaptcha_secret_key');
+    delete_transient('wp2emmie_intake_options');
+    update_option('wp2emmie_version', WP2EMMIE_VERSION);
 }
 
 add_action('admin_init', 'wp2emmie_redirect_after_activation');
@@ -64,7 +81,7 @@ add_action('admin_enqueue_scripts', function(string $hook_suffix): void {
     wp_enqueue_script('wp2emmie-plugins-page', plugins_url('assets/js/plugins-page.js', __FILE__), [], WP2EMMIE_VERSION, ['in_footer' => true]);
     wp_add_inline_script(
         'wp2emmie-plugins-page',
-        'var wp2emmiePluginsPage = ' . wp_json_encode(['confirmDelete' => __('Do you also want to delete the settings of Emmie Connector, and move the pages with its intake form to the trash?', 'emmie-connector')]) . ';',
+        'var wp2emmiePluginsPage = ' . wp_json_encode(['confirmDelete' => __('Do you also want to delete the settings of Emmie Connector, and move the pages with its introduction form to the trash?', 'emmie-connector')]) . ';',
         'before',
     );
 });
@@ -80,24 +97,23 @@ add_action('admin_init', function(): void {
         // Delete all settings
         delete_option('wp2emmie_api_url');
         delete_option('wp2emmie_api_token');
-        delete_option('wp2emmie_recaptcha_site_key');
-        delete_option('wp2emmie_recaptcha_secret_key');
         delete_option('wp2emmie_booking_base_style');
         delete_option('wp2emmie_token_is_valid');
         delete_option('wp2emmie_form_page_created');
+        delete_option('wp2emmie_version');
 
-        // Every page with the intake form goes to the trash, where the site owner can still restore it.
-        $pages_with_shortcode = get_posts([
-            'post_type' => 'page',
-            'posts_per_page' => -1,
-            'post_status' => 'any',
-            's' => 'wp2emmie_form',
-            'fields' => 'all',
-        ]);
+        // Every page with the form goes to the trash, where the site owner can still restore it.
+        foreach (['wp2emmie_form', 'emmie_kennismaking'] as $shortcode) {
+            $pages_with_shortcode = get_posts([
+                'post_type' => 'page',
+                'posts_per_page' => -1,
+                'post_status' => 'any',
+                's' => $shortcode,
+                'fields' => 'all',
+            ]);
 
-        if (!empty($pages_with_shortcode)) {
             foreach ($pages_with_shortcode as $page_post) {
-                if (!empty($page_post->post_content) && has_shortcode($page_post->post_content, 'wp2emmie_form')) {
+                if (!empty($page_post->post_content) && has_shortcode($page_post->post_content, $shortcode)) {
                     wp_trash_post($page_post->ID);
                 }
             }
