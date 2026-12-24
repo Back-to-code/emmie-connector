@@ -16,20 +16,11 @@ add_shortcode('emmie_label', 'wp2emmie_render_label_shortcode');
 add_action('init', 'wp2emmie_register_label_block');
 add_action('wp_footer', 'wp2emmie_render_label_in_footer');
 
-// A changed connection asks Emmie again, instead of showing another organisation's label for the rest of the hour.
-foreach (['wp2emmie_api_url', 'wp2emmie_api_token', 'wp2emmie_token_is_valid', 'wp2emmie_label_in_footer'] as $wp2emmie_option) {
-    add_action('update_option_' . $wp2emmie_option, 'wp2emmie_forget_label', 10, 0);
-    add_action('add_option_' . $wp2emmie_option, 'wp2emmie_forget_label', 10, 0);
-}
-
-function wp2emmie_forget_label(): void
-{
-    delete_transient('wp2emmie_label_key');
-}
-
 /**
- * The key of the organisation's page on emmie.nl, or an empty string while the label is off in Emmie. The answer is kept
- * for an hour. When Emmie does not answer, the label stays away for five minutes, so a page never waits on every visit.
+ * The key of the organisation's page on emmie.nl, or an empty string while the label is off in Emmie.
+ *
+ * The last answer is kept with the connection it belongs to, so another address or code asks again. One visitor at a
+ * time asks; the others get the last answer meanwhile. While Emmie does not answer, the last answer counts for a day.
  */
 function wp2emmie_label_key(): string
 {
@@ -40,12 +31,34 @@ function wp2emmie_label_key(): string
         return '';
     }
 
-    $kept = get_transient('wp2emmie_label_key');
+    $connection = wp_hash($origin . '|' . $token);
+    $kept = get_option('wp2emmie_label');
 
-    if (\is_string($kept)) {
-        return $kept;
+    if (!\is_array($kept) || ($kept['connection'] ?? '') !== $connection) {
+        $kept = ['connection' => $connection, 'key' => '', 'answered_at' => 0, 'ask_after' => 0];
     }
 
+    if (time() < $kept['ask_after']) {
+        return $kept['key'];
+    }
+
+    update_option('wp2emmie_label', ['ask_after' => time() + MINUTE_IN_SECONDS] + $kept);
+    $kept = wp2emmie_ask_label($origin, $token, $kept);
+    update_option('wp2emmie_label', $kept);
+
+    return $kept['key'];
+}
+
+/**
+ * Asks Emmie whether the label is on. A label that is on is asked about every hour, anything else every five minutes, so
+ * switching it on shows soon.
+ *
+ * @param array{connection: string, key: string, answered_at: int, ask_after: int} $kept
+ *
+ * @return array{connection: string, key: string, answered_at: int, ask_after: int}
+ */
+function wp2emmie_ask_label(string $origin, string $token, array $kept): array
+{
     $response = wp_remote_get($origin . '/api/plugin-label', [
         'timeout' => 3,
         'headers' => [
@@ -53,14 +66,29 @@ function wp2emmie_label_key(): string
             'Accept' => 'application/json',
         ],
     ]);
+    $code = (int) wp_remote_retrieve_response_code($response);
 
-    $answered = wp_remote_retrieve_response_code($response) === 200;
-    $body = $answered ? json_decode(wp_remote_retrieve_body($response), true) : null;
-    $key = \is_array($body) && \is_string($body['page_key'] ?? null) && preg_match('/\A[a-z0-9]{24}\z/', $body['page_key']) === 1 ? $body['page_key'] : '';
+    if ($code === 200) {
+        $body = json_decode(wp_remote_retrieve_body($response), true);
+        $key = \is_array($body) ? ($body['page_key'] ?? null) : null;
+        $kept['key'] = \is_string($key) && preg_match('/\A[a-z0-9]{24}\z/', $key) === 1 ? $key : '';
+        $kept['answered_at'] = time();
+    } elseif ($code === 401 || time() - $kept['answered_at'] > DAY_IN_SECONDS) {
+        // Emmie refuses the connection code, or has not answered for a day.
+        $kept['key'] = '';
+    }
 
-    set_transient('wp2emmie_label_key', $key, $answered ? HOUR_IN_SECONDS : 5 * MINUTE_IN_SECONDS);
+    $kept['ask_after'] = time() + ($code === 200 && $kept['key'] !== '' ? HOUR_IN_SECONDS : 5 * MINUTE_IN_SECONDS);
 
-    return $key;
+    return $kept;
+}
+
+/**
+ * Why an administrator does not see the label.
+ */
+function wp2emmie_label_missing_message(): string
+{
+    return __('The label is not shown. Check that it is switched on in Emmie, under Settings > Label, and that the connection code is still the current one. A change in Emmie can take five minutes to show.', 'emmie-connector');
 }
 
 /**
@@ -86,7 +114,7 @@ function wp2emmie_render_label(string $shape): string
 
     if ($key === '') {
         return current_user_can('manage_options')
-            ? '<p class="wp2emmie-notice">' . esc_html__('The label is not shown. Check that it is switched on in Emmie, under Settings > Label, and that the connection with Emmie works. Visitors see nothing here.', 'emmie-connector') . '</p>'
+            ? '<p class="wp2emmie-notice">' . esc_html(wp2emmie_label_missing_message()) . '</p>'
             : '';
     }
 

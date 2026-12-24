@@ -84,6 +84,10 @@ function wp2emmie_label_in_footer_render(): void
 {
     echo "<label><input type='checkbox' name='wp2emmie_label_in_footer' value='1' " . checked((bool) get_option('wp2emmie_label_in_footer'), true, false) . '> ' . esc_html__('Show the label in the footer', 'emmie-connector') . '</label>';
     echo '<p class="description">' . esc_html__('The label Veilig vastgelegd links to your organisation\'s page on emmie.nl. Switch it on in Emmie first, under Settings > Label. For another place, use the block Emmie label or the shortcode [emmie_label].', 'emmie-connector') . '</p>';
+
+    if (get_option('wp2emmie_label_in_footer') && wp2emmie_label_key() === '') {
+        echo '<div class="notice notice-warning inline"><p>' . esc_html(wp2emmie_label_missing_message()) . '</p></div>';
+    }
 }
 
 function wp2emmie_api_url_render(): void

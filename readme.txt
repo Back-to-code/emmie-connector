@@ -44,7 +44,11 @@ Switch the label on in Emmie first, under Instellingen › Label. Then choose wh
 
 = Why does the label not show? =
 
-While the label is off in Emmie, the plugin shows nothing. While it is on but not all four points are in order, the picture is empty. A change in Emmie can take an hour to reach your site; saving a changed setting of the plugin asks Emmie again.
+While the label is off in Emmie, visitors see nothing, and administrators see a notice at the block and the shortcode. While it is on but not all four points are in order, the picture is empty.
+
+The label also goes away when someone makes a new connection code in Emmie: enter the new code on the settings page of the plugin.
+
+A label you switch on shows within five minutes, and one you switch off is gone within an hour. Does your site keep whole pages in a cache? Then empty that cache after a change.
 
 = Why does the form not show? =
 
@@ -94,7 +98,7 @@ Emmie is the care-management platform of your organisation. The plugin calls the
 * On a page with the form, the visitor's browser loads Emmie's form (`/kennismaking/widget.js`) from your Emmie, and what the visitor enters goes straight to Emmie.
 * In the step Adres, the visitor's browser looks up street and city by postal code and house number at the PDOK Locatieserver of the Dutch government (`https://api.pdok.nl`), without cookies and without the page's address.
 
-* When you show the label, your site asks your Emmie whether the label is on, and sends the connection code along. It keeps the answer for an hour. While it is on, the visitor's browser loads the picture of the label from `https://emmie.nl`, which receives the visitor's IP address as with any picture. The label links to your organisation's page on emmie.nl.
+* When you show the label, your site asks your Emmie whether the label is on, and sends the connection code along. It asks once an hour while the label is on, and every five minutes otherwise. While it is on, the visitor's browser loads the picture of the label from `https://emmie.nl`, which receives the visitor's IP address as with any picture. The label links to your organisation's page on emmie.nl.
 
 Emmie is provided by Emmie B.V.: [terms of use](https://emmie.nl/algemene-voorwaarden), [privacy statement](https://emmie.nl/privacy).
 

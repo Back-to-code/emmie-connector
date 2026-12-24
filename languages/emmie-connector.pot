@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-24T13:44:49+00:00\n"
+"POT-Creation-Date: 2026-12-24T14:23:33+00:00\n"
 "Project-Id-Version: Emmie Connector 2.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Back-to-code/emmie-connector/issues\n"
 "X-Domain: emmie-connector\n"
@@ -70,58 +70,58 @@ msgstr ""
 msgid "The label Veilig vastgelegd links to your organisation's page on emmie.nl. Switch it on in Emmie first, under Settings > Label. For another place, use the block Emmie label or the shortcode [emmie_label]."
 msgstr ""
 
-#: admin-settings.php:115
+#: admin-settings.php:119
 msgid "Connect to Emmie"
 msgstr ""
 
-#: admin-settings.php:117
+#: admin-settings.php:121
 msgid "Welcome! Enter the API address and connection code from your Emmie to start using the plugin."
 msgstr ""
 
-#: admin-settings.php:118
+#: admin-settings.php:122
 msgid "You find both in your Emmie under Settings > Inflow."
 msgstr ""
 
 #. translators: %s: the address of the WordPress privacy settings
-#: admin-settings.php:124
+#: admin-settings.php:128
 #, php-format
 msgid "The introduction form links to Emmie's privacy statement, because this site has none. Choose your own privacy statement under <a href=\"%s\">Settings &gt; Privacy</a>: the personal data from the form are yours."
 msgstr ""
 
-#: admin-settings.php:134
+#: admin-settings.php:138
 msgid "Save and activate"
 msgstr ""
 
-#: admin-settings.php:134
+#: admin-settings.php:138
 msgid "Save changes"
 msgstr ""
 
-#: admin-settings.php:173
+#: admin-settings.php:177
 msgid "API address and connection code are required"
 msgstr ""
 
 #. translators: %s: the reason WordPress gives for the failed connection
-#: admin-settings.php:196
+#: admin-settings.php:200
 #, php-format
 msgid "Could not connect to Emmie: %s"
 msgstr ""
 
-#: admin-settings.php:211
+#: admin-settings.php:215
 msgid "The connection code could not be checked. Check that the API address is correct."
 msgstr ""
 
 #. translators: %d: the HTTP status code Emmie answered with
-#: admin-settings.php:219
+#: admin-settings.php:223
 #, php-format
 msgid "Emmie did not accept the check (code %d). Check the connection code."
 msgstr ""
 
-#: admin-settings.php:227
+#: admin-settings.php:231
 msgid "The connection with Emmie works."
 msgstr ""
 
 #. translators: %s: a link to the page with the introduction form
-#: admin-settings.php:288
+#: admin-settings.php:292
 #, php-format
 msgid "The connection with Emmie works. The page with the introduction form has been created: %s"
 msgstr ""
@@ -142,15 +142,15 @@ msgstr ""
 msgid "Do you also want to delete the settings of Emmie Connector, and move the pages with its introduction form to the trash?"
 msgstr ""
 
-#: label.php:89
-msgid "The label is not shown. Check that it is switched on in Emmie, under Settings > Label, and that the connection with Emmie works. Visitors see nothing here."
+#: label.php:91
+msgid "The label is not shown. Check that it is switched on in Emmie, under Settings > Label, and that the connection code is still the current one. A change in Emmie can take five minutes to show."
 msgstr ""
 
-#: label.php:130
+#: label.php:158
 msgid "Emmie label"
 msgstr ""
 
-#: label.php:131
+#: label.php:159
 msgid "The label Veilig vastgelegd, with a link to your organisation's page on emmie.nl."
 msgstr ""
 

@@ -101,7 +101,7 @@ add_action('admin_init', function(): void {
         delete_option('wp2emmie_booking_base_style');
         delete_option('wp2emmie_label_in_footer');
         delete_option('wp2emmie_token_is_valid');
-        delete_transient('wp2emmie_label_key');
+        delete_option('wp2emmie_label');
         delete_option('wp2emmie_form_page_created');
         delete_option('wp2emmie_version');
 
