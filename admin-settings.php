@@ -32,6 +32,7 @@ function wp2emmie_settings_init(): void
     register_setting('wp2emmie_settings', 'wp2emmie_api_url', ['sanitize_callback' => 'esc_url_raw']);
     register_setting('wp2emmie_settings', 'wp2emmie_api_token', ['sanitize_callback' => 'sanitize_text_field']);
     register_setting('wp2emmie_settings', 'wp2emmie_booking_base_style', ['sanitize_callback' => static fn($value): bool => (bool) $value, 'default' => false]);
+    register_setting('wp2emmie_settings', 'wp2emmie_label_in_footer', ['sanitize_callback' => static fn($value): bool => (bool) $value, 'default' => false]);
 
     add_settings_section(
         'wp2emmie_section_main',
@@ -63,12 +64,26 @@ function wp2emmie_settings_init(): void
         'wp2emmie_settings',
         'wp2emmie_section_main',
     );
+
+    add_settings_field(
+        'wp2emmie_label_in_footer',
+        __('Label', 'emmie-connector'),
+        'wp2emmie_label_in_footer_render',
+        'wp2emmie_settings',
+        'wp2emmie_section_main',
+    );
 }
 
 function wp2emmie_booking_base_style_render(): void
 {
     echo "<label><input type='checkbox' name='wp2emmie_booking_base_style' value='1' " . checked((bool) get_option('wp2emmie_booking_base_style'), true, false) . '> ' . esc_html__('Neutral base style from Emmie', 'emmie-connector') . '</label>';
     echo '<p class="description">' . esc_html__('Without it, your theme styles the introduction form entirely. You can override this per page in the shortcode with opmaak="basis" or opmaak="geen".', 'emmie-connector') . '</p>';
+}
+
+function wp2emmie_label_in_footer_render(): void
+{
+    echo "<label><input type='checkbox' name='wp2emmie_label_in_footer' value='1' " . checked((bool) get_option('wp2emmie_label_in_footer'), true, false) . '> ' . esc_html__('Show the label in the footer', 'emmie-connector') . '</label>';
+    echo '<p class="description">' . esc_html__('The label Veilig vastgelegd links to your organisation\'s page on emmie.nl. Switch it on in Emmie first, under Settings > Label. For another place, use the block Emmie label or the shortcode [emmie_label].', 'emmie-connector') . '</p>';
 }
 
 function wp2emmie_api_url_render(): void

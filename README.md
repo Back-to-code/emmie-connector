@@ -4,6 +4,7 @@ A WordPress plugin that connects an organisation's website to [Emmie](https://em
 platform. It puts Emmie's introduction form (kennismakingsformulier) on the site: `[emmie_kennismaking]`, which Emmie's
 own script draws into the page. A visitor's answers become a new client in the organisation's own Emmie. Since 2.0.0
 the plugin has no form of its own; `[wp2emmie_form]`, the shortcode of its former intake form, shows the same form.
+The label Veilig vastgelegd shows with `[emmie_label]`, a block, or a tick for the footer (EMMIE-4869).
 Once the connection code checks out, the plugin creates a page `/kennismaken` with the form.
 
 The organisation enters its Emmie API address and a connection code (koppelcode) under *Settings › Emmie Connector*. Emmie shows both
@@ -46,6 +47,8 @@ docker compose -f docker-compose.test.yml down -v
 | `admin-settings.php` | The settings page and the check of the connection code against Emmie |
 | `booking-form.php` | The two shortcodes, which load Emmie's form |
 | `class-wp2emmie-data-encryption.php` | Encrypts the connection code at rest with the site's own keys |
+| `label.php` | The label Veilig vastgelegd: the shortcode, the block and the footer, and the question to Emmie whether it is on |
+| `assets/js/label-block.js` | The label in the block editor |
 | `functions.php` | The Emmie address, logging of failed HTTP calls and the privacy statement link |
 | `languages/` | Source of the Dutch translation, to import on translate.wordpress.org. Not shipped with the plugin |
 

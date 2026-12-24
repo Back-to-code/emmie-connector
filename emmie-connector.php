@@ -1,8 +1,8 @@
 <?php
 /*
  * Plugin Name:       Emmie Connector
- * Description:       Connects your website to Emmie and shows Emmie's introduction form on your pages.
- * Version:           2.0.0
+ * Description:       Connects your website to Emmie and shows Emmie's introduction form and label on your pages.
+ * Version:           2.1.0
  * Requires at least: 6.3
  * Requires PHP:      8.0
  * Author:            Emmie B.V.
@@ -14,12 +14,13 @@
 
 \defined('ABSPATH') || exit;
 
-\define('WP2EMMIE_VERSION', '2.0.0');
+\define('WP2EMMIE_VERSION', '2.1.0');
 \define('WP2EMMIE_PLUGIN_FILE', __FILE__);
 
 require_once plugin_dir_path(__FILE__) . 'functions.php';
 require_once plugin_dir_path(__FILE__) . 'admin-settings.php';
 require_once plugin_dir_path(__FILE__) . 'booking-form.php';
+require_once plugin_dir_path(__FILE__) . 'label.php';
 require_once plugin_dir_path(__FILE__) . 'class-wp2emmie-data-encryption.php';
 
 register_activation_hook(__FILE__, 'wp2emmie_activate_plugin');
@@ -98,7 +99,9 @@ add_action('admin_init', function(): void {
         delete_option('wp2emmie_api_url');
         delete_option('wp2emmie_api_token');
         delete_option('wp2emmie_booking_base_style');
+        delete_option('wp2emmie_label_in_footer');
         delete_option('wp2emmie_token_is_valid');
+        delete_transient('wp2emmie_label_key');
         delete_option('wp2emmie_form_page_created');
         delete_option('wp2emmie_version');
 
