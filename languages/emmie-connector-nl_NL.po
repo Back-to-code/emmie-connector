@@ -1,172 +1,175 @@
-# Copyright (C) 2026 Emmie B.V.
-# This file is distributed under the same license as the Emmie Connector plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Emmie Connector 1.4.0\n"
-"Report-Msgid-Bugs-To: https://github.com/Back-to-code/emmie-connector/"
-"issues\n"
-"POT-Creation-Date: 2026-12-12T01:36:12+00:00\n"
-"PO-Revision-Date: 2026-04-10 12:00+0200\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: nl_NL\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.7\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl_NL\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-24T14:23:33+00:00\n"
+"POT-Creation-Date: 2026-12-12T01:36:12+00:00\n"
+"Project-Id-Version: Emmie Connector 1.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Back-to-code/emmie-connector/issues\n"
 "X-Domain: emmie-connector\n"
+"X-Generator: Poedit 3.7\n"
 
 #. Plugin Name of the plugin
-#: emmie-connector.php
+#: emmie-connector.php:3
 msgid "Emmie Connector"
 msgstr "Emmie Connector"
 
 #. Description of the plugin
-#: emmie-connector.php
-msgid ""
-"Connects your website to Emmie and shows Emmie's introduction form on your "
-"pages."
-msgstr ""
-"Verbindt uw website met Emmie en toont het kennismakingsformulier van Emmie "
-"op uw pagina's."
+#: emmie-connector.php:4
+msgid "Connects your website to Emmie and shows Emmie's introduction form and label on your pages."
+msgstr "Verbindt uw website met Emmie en toont het kennismakingsformulier en het label van Emmie op uw pagina's."
 
 #. Author of the plugin
-#: emmie-connector.php
+#: emmie-connector.php:8
 msgid "Emmie B.V."
 msgstr "Emmie B.V."
 
 #. Author URI of the plugin
-#: emmie-connector.php
+#: emmie-connector.php:9
 msgid "https://emmie.nl"
 msgstr "https://emmie.nl"
 
-#: admin-settings.php:38
+#: admin-settings.php:39
 msgid "Connection with Emmie"
 msgstr "Verbinding met Emmie"
 
-#: admin-settings.php:45
+#: admin-settings.php:46
 msgid "API address"
 msgstr "API-adres"
 
-#: admin-settings.php:53
+#: admin-settings.php:54
 msgid "Connection code"
 msgstr "Koppelcode"
 
-#: admin-settings.php:61
+#: admin-settings.php:62
 msgid "Introduction form"
 msgstr "Kennismakingsformulier"
 
 #: admin-settings.php:70
+msgid "Label"
+msgstr "Label"
+
+#: admin-settings.php:79
 msgid "Neutral base style from Emmie"
 msgstr "Neutrale basisopmaak van Emmie"
 
-#: admin-settings.php:71
-msgid ""
-"Without it, your theme styles the introduction form entirely. You can "
-"override this per page in the shortcode with opmaak=\"basis\" or "
-"opmaak=\"geen\"."
-msgstr ""
-"Zonder basisopmaak bepaalt uw thema hoe het kennismakingsformulier "
-"eruitziet. Per pagina kunt u dit aanpassen in de shortcode met "
-"opmaak=\"basis\" of opmaak=\"geen\"."
+#: admin-settings.php:80
+msgid "Without it, your theme styles the introduction form entirely. You can override this per page in the shortcode with opmaak=\"basis\" or opmaak=\"geen\"."
+msgstr "Zonder basisopmaak bepaalt uw thema hoe het kennismakingsformulier eruitziet. Per pagina kunt u dit aanpassen in de shortcode met opmaak=\"basis\" of opmaak=\"geen\"."
 
-#: admin-settings.php:100
+#: admin-settings.php:85
+msgid "Show the label in the footer"
+msgstr "Toon het label in de footer"
+
+#: admin-settings.php:86
+msgid "The label Veilig vastgelegd links to your organisation's page on emmie.nl. Switch it on in Emmie first, under Settings > Label. For another place, use the block Emmie label or the shortcode [emmie_label]."
+msgstr "Het label Veilig vastgelegd linkt naar de pagina van uw organisatie op emmie.nl. Zet het eerst aan in Emmie, onder Instellingen > Label. Wilt u het label op een andere plek, gebruik dan het blok Emmie-label of de shortcode [emmie_label]."
+
+#: admin-settings.php:119
 msgid "Connect to Emmie"
 msgstr "Verbinden met Emmie"
 
-#: admin-settings.php:102
-msgid ""
-"Welcome! Enter the API address and connection code from your Emmie to start "
-"using the plugin."
-msgstr ""
-"Welkom! Vul het API-adres en de koppelcode uit Emmie in om de plugin te "
-"gebruiken."
+#: admin-settings.php:121
+msgid "Welcome! Enter the API address and connection code from your Emmie to start using the plugin."
+msgstr "Welkom! Vul het API-adres en de koppelcode uit Emmie in om de plugin te gebruiken."
 
-#: admin-settings.php:103
+#: admin-settings.php:122
 msgid "You find both in your Emmie under Settings > Inflow."
 msgstr "U vindt ze in Emmie onder Instellingen > Instroom."
 
 #. translators: %s: the address of the WordPress privacy settings
-#: admin-settings.php:109
+#: admin-settings.php:128
 #, php-format
-msgid ""
-"The introduction form links to Emmie's privacy statement, because this site "
-"has none. Choose your own privacy statement under <a href=\"%s\">Settings "
-"&gt; Privacy</a>: the personal data from the form are yours."
-msgstr ""
-"Het kennismakingsformulier linkt naar de privacyverklaring van Emmie, omdat "
-"deze site er geen heeft. Kies uw eigen privacyverklaring onder <a "
-"href=\"%s\">Instellingen &gt; Privacy</a>: de persoonsgegevens uit het "
-"formulier zijn van uw organisatie."
+msgid "The introduction form links to Emmie's privacy statement, because this site has none. Choose your own privacy statement under <a href=\"%s\">Settings &gt; Privacy</a>: the personal data from the form are yours."
+msgstr "Het kennismakingsformulier linkt naar de privacyverklaring van Emmie, omdat deze site er geen heeft. Kies uw eigen privacyverklaring onder <a href=\"%s\">Instellingen &gt; Privacy</a>: de persoonsgegevens uit het formulier zijn van uw organisatie."
 
-#: admin-settings.php:119
+#: admin-settings.php:138
 msgid "Save and activate"
 msgstr "Opslaan en activeren"
 
-#: admin-settings.php:119
+#: admin-settings.php:138
 msgid "Save changes"
 msgstr "Wijzigingen opslaan"
 
-#: admin-settings.php:158
+#: admin-settings.php:177
 msgid "API address and connection code are required"
 msgstr "API-adres en koppelcode zijn verplicht"
 
 #. translators: %s: the reason WordPress gives for the failed connection
-#: admin-settings.php:181
+#: admin-settings.php:200
 #, php-format
 msgid "Could not connect to Emmie: %s"
 msgstr "Geen verbinding met Emmie: %s"
 
-#: admin-settings.php:196
-msgid ""
-"The connection code could not be checked. Check that the API address is "
-"correct."
-msgstr ""
-"De koppelcode kon niet worden gecontroleerd. Controleer of het API-adres "
-"klopt."
+#: admin-settings.php:215
+msgid "The connection code could not be checked. Check that the API address is correct."
+msgstr "De koppelcode kon niet worden gecontroleerd. Controleer of het API-adres klopt."
 
 #. translators: %d: the HTTP status code Emmie answered with
-#: admin-settings.php:204
+#: admin-settings.php:223
 #, php-format
 msgid "Emmie did not accept the check (code %d). Check the connection code."
-msgstr ""
-"Emmie accepteerde de controle niet (code %d). Controleer de koppelcode."
+msgstr "Emmie accepteerde de controle niet (code %d). Controleer de koppelcode."
 
-#: admin-settings.php:212
+#: admin-settings.php:231
 msgid "The connection with Emmie works."
 msgstr "De verbinding met Emmie werkt."
 
 #. translators: %s: a link to the page with the introduction form
-#: admin-settings.php:273
+#: admin-settings.php:292
 #, php-format
-msgid ""
-"The connection with Emmie works. The page with the introduction form has "
-"been created: %s"
-msgstr ""
-"De verbinding met Emmie werkt. De pagina met het kennismakingsformulier is "
-"aangemaakt: %s"
+msgid "The connection with Emmie works. The page with the introduction form has been created: %s"
+msgstr "De verbinding met Emmie werkt. De pagina met het kennismakingsformulier is aangemaakt: %s"
 
 #: booking-form.php:24
-msgid ""
-"The introduction form is not shown: enter the API address and connection "
-"code from Emmie in the plugin settings. Visitors see nothing here."
-msgstr ""
-"Het kennismakingsformulier wordt niet getoond: vul het API-adres en de "
-"koppelcode uit Emmie in bij de instellingen van de plugin. Bezoekers zien "
-"hier niets."
+msgid "The introduction form is not shown: enter the API address and connection code from Emmie in the plugin settings. Visitors see nothing here."
+msgstr "Het kennismakingsformulier wordt niet getoond: vul het API-adres en de koppelcode uit Emmie in bij de instellingen van de plugin. Bezoekers zien hier niets."
 
 #: booking-form.php:36
 msgid "Plan an introductory meeting"
 msgstr "Plan een kennismakingsgesprek"
 
-#: emmie-connector.php:70
+#: emmie-connector.php:71
 msgid "Deactivate"
 msgstr "Deactiveren"
 
-#: emmie-connector.php:84
-msgid ""
-"Do you also want to delete the settings of Emmie Connector, and move the "
-"pages with its introduction form to the trash?"
-msgstr ""
-"Wilt u ook de instellingen van Emmie Connector verwijderen, en de pagina's "
-"met het kennismakingsformulier naar de prullenbak verplaatsen?"
+#: emmie-connector.php:85
+msgid "Do you also want to delete the settings of Emmie Connector, and move the pages with its introduction form to the trash?"
+msgstr "Wilt u ook de instellingen van Emmie Connector verwijderen, en de pagina's met het kennismakingsformulier naar de prullenbak verplaatsen?"
+
+#: label.php:91
+msgid "The label is not shown. Check that it is switched on in Emmie, under Settings > Label, and that the connection code is still the current one. A change in Emmie can take five minutes to show."
+msgstr "Het label wordt niet getoond. Controleer of het in Emmie aan staat, onder Instellingen > Label, en of de koppelcode nog de laatste is. Een wijziging in Emmie is na hooguit vijf minuten te zien."
+
+#: label.php:158
+msgid "Emmie label"
+msgstr "Emmie-label"
+
+#: label.php:159
+msgid "The label Veilig vastgelegd, with a link to your organisation's page on emmie.nl."
+msgstr "Het label Veilig vastgelegd, met een link naar de pagina van uw organisatie op emmie.nl."
+
+#: assets/js/label-block.js:16
+#: assets/js/label-block.js:18
+msgid "Shape"
+msgstr "Vorm"
+
+#: assets/js/label-block.js:21
+msgid "Horizontal"
+msgstr "Liggend"
+
+#: assets/js/label-block.js:22
+msgid "Dark"
+msgstr "Donker"
+
+#: assets/js/label-block.js:23
+msgid "Seal"
+msgstr "Zegel"
+
+#: assets/js/label-block.js:24
+msgid "Line of text"
+msgstr "Tekstregel"

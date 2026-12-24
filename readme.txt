@@ -4,17 +4,19 @@ Tags: introduction form, booking, care, healthcare, emmie
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Connects your website to Emmie and shows Emmie's introduction form on your pages.
+Connects your website to Emmie and shows Emmie's introduction form and label on your pages.
 
 == Description ==
 
 [Emmie](https://emmie.nl) is a care-management platform for care providers in the Netherlands. Emmie Connector puts Emmie's introduction form (kennismakingsformulier) on your WordPress site.
 
 A visitor who wants to get to know your organisation fills in the form in steps. Their answers arrive in your Emmie as a new client under Instroom. Which parts the form asks, and whether the visitor plans an introductory meeting in your Emmie agenda, you choose in Emmie under Instellingen › Instroom.
+
+The plugin also shows the label Veilig vastgelegd. It links to a page on emmie.nl that says what Emmie checked at your organisation, and when. You switch the label on in Emmie, under Instellingen › Label.
 
 You need an organisation on Emmie to use this plugin.
 
@@ -32,6 +34,21 @@ You need an organisation on Emmie to use this plugin.
 `[emmie_kennismaking]` shows the introduction form. Add `opmaak="basis"` for Emmie's neutral base style or `opmaak="geen"` for your theme's style only; without it, the setting on the settings page decides.
 
 `[wp2emmie_form]`, the shortcode of the plugin's former intake form, shows the same form, so existing pages keep working.
+
+= How do I show the label? =
+
+Switch the label on in Emmie first, under Instellingen › Label. Then choose where it shows:
+
+* In the footer of every page: tick "Show the label in the footer" on the settings page of the plugin.
+* On a page of your choice: add the block Emmie label, or the shortcode `[emmie_label]`. The shortcode takes a shape: `vorm="liggend"`, `vorm="liggend-donker"`, `vorm="zegel"` or `vorm="tekstregel"`.
+
+= Why does the label not show? =
+
+While the label is off in Emmie, visitors see nothing, and administrators see a notice at the block and the shortcode. While it is on but not all four points are in order, the picture is empty.
+
+The label also goes away when someone makes a new connection code in Emmie: enter the new code on the settings page of the plugin.
+
+A label you switch on shows within five minutes, and one you switch off is gone within an hour. Does your site keep whole pages in a cache? Then empty that cache after a change.
 
 = Why does the form not show? =
 
@@ -81,9 +98,14 @@ Emmie is the care-management platform of your organisation. The plugin calls the
 * On a page with the form, the visitor's browser loads Emmie's form (`/kennismaking/widget.js`) from your Emmie, and what the visitor enters goes straight to Emmie.
 * In the step Adres, the visitor's browser looks up street and city by postal code and house number at the PDOK Locatieserver of the Dutch government (`https://api.pdok.nl`), without cookies and without the page's address.
 
+* When you show the label, your site asks your Emmie whether the label is on, and sends the connection code along. It asks once an hour while the label is on, and every five minutes otherwise. While it is on, the visitor's browser loads the picture of the label from `https://emmie.nl`, which receives the visitor's IP address as with any picture. The label links to your organisation's page on emmie.nl.
+
 Emmie is provided by Emmie B.V.: [terms of use](https://emmie.nl/algemene-voorwaarden), [privacy statement](https://emmie.nl/privacy).
 
 == Changelog ==
+
+= 2.1.0 =
+* The label Veilig vastgelegd: in the footer with one tick on the settings page, or anywhere with the block Emmie label or the shortcode `[emmie_label]`. It shows once you switch it on in Emmie, under Instellingen › Label.
 
 = 2.0.0 =
 * The plugin has no intake form of its own any more. `[wp2emmie_form]` and `[emmie_kennismaking]` both show Emmie's introduction form, which asks what your organisation chose under Instroom in Emmie. Pages that carry `[wp2emmie_form]`, such as `/kennismaken`, keep working.
